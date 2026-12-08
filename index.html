@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DementiaPharm Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="คู่มือเวชปฏิบัติและเภสัชวิทยาภาวะ MCI และโรคสมองเสื่อม พร้อมแบบประเมิน Real-time (Thai-MoCA, MMSE-Thai 2002, TMSE) รองรับ iPhone, Android และ iPad" />
+  <title>DementiaPharm Pro — คู่มือเวชปฏิบัติและเภสัชวิทยาภาวะ MCI &amp; โรคสมองเสื่อม</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%232563eb' stroke='%2338bdf8' stroke-width='4'/%3E%3Crect x='43' y='28' width='14' height='44' rx='5' fill='%23ffffff'/%3E%3Crect x='28' y='43' width='44' height='14' rx='5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231e3a8a'/%3E%3Ccircle cx='90' cy='90' r='62' fill='%232563eb' stroke='%2338bdf8' stroke-width='7'/%3E%3Crect x='77' y='50' width='26' height='80' rx='9' fill='%23ffffff'/%3E%3Crect x='50' y='77' width='80' height='26' rx='9' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <!-- PWA_HEAD_LINKS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      padding-bottom: var(--safe-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+    header.app-header {
+      padding-top: var(--safe-top);
+    }
+    /* Prevent iOS Safari auto-zoom on form controls */
+    @media (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+      min-height: 44px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      border-color: transparent;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .badge-class1 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-class2a { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .badge-class2b { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-class3 { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .rt-item-btn {
+      min-height: 44px;
+      transition: all 0.14s ease;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-slate-700 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="app-toast-text">ดำเนินการเรียบร้อย</span>
+  </div>
+
+  <!-- Install App Modal (Edge / Chrome / Safari iOS & iPadOS) -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shrink-0">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="install-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">ติดตั้ง DementiaPharm Pro เป็นแอปบนหน้าจอ</h3>
+            <p class="text-xs text-slate-500">รองรับ Microsoft Edge, Google Chrome และ Safari (iPhone / iPad / Android / PC)</p>
+          </div>
+        </div>
+        <button type="button" id="close-install-modal" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 min-w-[40px] min-h-[40px] flex items-center justify-center" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Native 1-Click PWA Install Button (when supported by Edge/Chrome on HTTPS) -->
+      <div id="native-install-box" class="hidden p-3.5 rounded-xl bg-emerald-50 border-2 border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-emerald-950">
+          <div class="font-extrabold">พร้อมติดตั้งทันทีบนเบราว์เซอร์นี้!</div>
+          <div>กดปุ่มด้านขวาเพื่อติดตั้งแอปลงบนอุปกรณ์ของคุณ (เปิดใช้งานเต็มหน้าจอเหมือนแอปจริง)</div>
+        </div>
+        <button type="button" id="trigger-native-install" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-1.5 shrink-0 min-h-[44px]">
+          <i data-lucide="download" class="w-4 h-4"></i> ติดตั้งแอปตอนนี้
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+          <div class="font-extrabold text-blue-900 flex items-center gap-1.5 mb-1">
+            <i data-lucide="compass" class="w-4 h-4 text-blue-600"></i> Safari (iPhone ทุกรุ่น &amp; iPad ทุกรุ่น)
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li>เปิดหน้าเว็บด้วย <b>Safari</b></li>
+            <li>แตะปุ่ม <b>แชร์ (Share)</b> รูปสี่เหลี่ยมมีลูกศรชี้ขึ้นด้านล่าง/ด้านบน</li>
+            <li>เลื่อนลงแล้วเลือก <b>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</b> → แตะ <b>"เพิ่ม" (Add)</b></li>
+          </ol>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="font-extrabold text-emerald-900 flex items-center gap-1.5 mb-1">
+            <i data-lucide="chrome" class="w-4 h-4 text-emerald-600"></i> Google Chrome (Android ทุกรุ่น &amp; PC/Mac)
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li><b>Android:</b> แตะเมนู <b>⋮</b> มุมขวาบน → เลือก <b>"ติดตั้งแอป" (Install app)</b> หรือ <b>"เพิ่มลงในหน้าจอหลัก"</b></li>
+            <li><b>PC / Mac:</b> คลิกไอคอน <b>ติดตั้ง (รูปหน้าจอมีลูกศรลง)</b> ด้านขวาของแถบ URL หรือเมนู <b>⋮ → Cast, save, and share → Install page as app</b></li>
+          </ol>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+          <div class="font-extrabold text-indigo-900 flex items-center gap-1.5 mb-1">
+            <i data-lucide="globe" class="w-4 h-4 text-indigo-600"></i> Microsoft Edge (Windows / Mac / Mobile)
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+            <li><b>PC / Mac:</b> คลิกไอคอน <b>App available</b> ด้านขวาของแถบ URL หรือเมนู <b>⋯ → แอป (Apps) → ติดตั้งไซต์นี้เป็นแอป (Install this site as an app)</b></li>
+            <li><b>Mobile:</b> แตะเมนู <b>☰</b> → <b>เพิ่มไปยังโทรศัพท์ (Add to phone)</b></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-200">
+        <button type="button" id="close-install-modal-footer" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold min-h-[44px]">เข้าใจแล้ว / ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top App Header -->
+  <header class="app-header sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-lg border-b border-blue-800/40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="brain" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight">DementiaPharm Pro</h1>
+            <span class="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">MCI &amp; Dementia CPG</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-blue-200/90 leading-tight mt-0.5 truncate">แบบประเมิน Real-time • รังสีวิทยา • เภสัชวิทยา &amp; ปรับขนาดยา</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Color Legend Pills (Desktop) -->
+        <div class="hidden xl:flex items-center gap-1.5 text-[11px] font-semibold">
+          <span class="px-2 py-1 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Class I / Safe</span>
+          <span class="px-2 py-1 rounded-md bg-blue-500/20 text-blue-200 border border-blue-400/30 flex items-center gap-1"><i data-lucide="info" class="w-3.5 h-3.5"></i> Class IIa / Workup</span>
+          <span class="px-2 py-1 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/30 flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Caution</span>
+          <span class="px-2 py-1 rounded-md bg-rose-500/20 text-rose-200 border border-rose-400/30 flex items-center gap-1"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Avoid</span>
+        </div>
+
+        <!-- Install App Button (Always visible on Mobile, Tablet & Desktop) -->
+        <button type="button" id="open-install-modal" class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white text-xs font-extrabold shadow-md flex items-center gap-1.5 min-h-[40px] shrink-0 transition-all">
+          <i data-lucide="download-cloud" class="w-4 h-4 shrink-0"></i>
+          <span>ติดตั้งเป็นแอป</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive 8-Tab Navigation (Zero Horizontal Scroll across iPhone, Android, iPad, Desktop) -->
+    <nav class="bg-white/95 backdrop-blur border-t border-slate-200 text-slate-700">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 py-2">
+        <div id="main-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5" role="tablist" aria-label="หมวดหมู่เนื้อหา">
+          <button type="button" data-tab="tab-screening" class="tab-btn active flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-blue-50 leading-tight text-center" role="tab" aria-selected="true">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>1. คัดกรอง Real-time</span>
+          </button>
+          <button type="button" data-tab="tab-imaging" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-blue-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="scan-eye" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>2. Lab &amp; MRI</span>
+          </button>
+          <button type="button" data-tab="tab-treatment" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-blue-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>3. รักษา &amp; COR</span>
+          </button>
+          <button type="button" data-tab="tab-subtypes" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-blue-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="pill" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>4. Subtype &amp; ยา</span>
+          </button>
+          <button type="button" data-tab="tab-emergency" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-rose-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="siren" class="w-3.5 h-3.5 shrink-0 text-rose-500"></i>
+            <span>5. ภาวะฉุกเฉิน</span>
+          </button>
+          <button type="button" data-tab="tab-opd" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-blue-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="stethoscope" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>6. OPD Case</span>
+          </button>
+          <button type="button" data-tab="tab-organ" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="activity" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>7. ไต &amp; ตับ</span>
+          </button>
+          <button type="button" data-tab="tab-ddi" class="tab-btn flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-purple-50 leading-tight text-center" role="tab" aria-selected="false">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>8. DDI &amp; โรคร่วม</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-5">
+
+    <!-- ==================== TAB 1: REAL-TIME SCREENING (MoCA, MMSE-Thai 2002, TMSE) ==================== -->
+    <section id="tab-screening" class="tab-panel fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="p-1.5 rounded-lg bg-blue-100 text-blue-700 shrink-0"><i data-lucide="clipboard-check" class="w-5 h-5"></i></span>
+            แบบประเมินคัดกรองภาวะสมองเสื่อมแบบ Real-Time (MoCA, MMSE-Thai 2002, TMSE)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">กดให้คะแนนทีละข้อแบบ Real-time พร้อมคำนวณคะแนนปรับตามการศึกษา, ประเมิน ADL/IADL และแปลผลแยก MCI vs Dementia ทันที</p>
+        </div>
+      </div>
+
+      <!-- Control Bar + Quick Manual Sync -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-blue-600 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calculator" class="w-5 h-5 text-blue-600"></i>
+            <h3 class="text-sm sm:text-lg font-bold text-slate-900">ตั้งค่าแบบประเมิน &amp; โหมดคำนวณคะแนน</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="rt-reset-btn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 min-h-[40px]">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> ล้างคะแนนทั้งหมด
+            </button>
+            <button type="button" id="rt-copy-btn" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 min-h-[40px] shadow-sm">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกสรุปลง OPD Note
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="screen-tool" class="block text-xs font-bold text-slate-700 mb-1">1. เลือกแบบประเมิน</label>
+            <select id="screen-tool" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold min-h-[44px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="moca">Thai-MoCA (เต็ม 30 คะแนน)</option>
+              <option value="mmse">MMSE-Thai 2002 (เต็ม 23 หรือ 30)</option>
+              <option value="tmse">TMSE (เต็ม 30 คะแนน)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="screen-edu" class="block text-xs font-bold text-slate-700 mb-1">2. ระดับการศึกษาของผู้ป่วย</label>
+            <select id="screen-edu" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold min-h-[44px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="higher">สูงกว่าประถมศึกษา (&gt; 6 ปี)</option>
+              <option value="primary">ประถมศึกษา (≤ 6 ปี)</option>
+              <option value="illiterate">ไม่ได้เรียนหนังสือ (อ่านไม่ออก-เขียนไม่ได้)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="screen-score" class="block text-xs font-bold text-slate-700 mb-1">3. คะแนนดิบอัตโนมัติ (หรือพิมพ์เอง)</label>
+            <input id="screen-score" type="number" min="0" max="30" value="0" class="w-full rounded-xl border border-slate-300 bg-blue-50/40 px-3 py-2 text-sm font-extrabold min-h-[44px] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <p id="screen-max-hint" class="text-[11px] text-slate-500 mt-1">ช่วงคะแนน: 0 – 30</p>
+          </div>
+
+          <div>
+            <label for="screen-adl" class="block text-xs font-bold text-slate-700 mb-1">4. กิจวัตรประจำวัน (ADL / IADL)</label>
+            <select id="screen-adl" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold min-h-[44px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="preserved">ปกติ / ช่วยเหลือตนเองได้ (Preserved ADL)</option>
+              <option value="impaired">บกพร่อง / รบกวนชีวิตประจำวัน (Impaired ADL)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Real-Time Live Score Progress Bar -->
+        <div class="rounded-xl bg-slate-900 text-white p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-2 rounded-xl bg-blue-600 text-center shrink-0">
+              <div class="text-[10px] uppercase tracking-wider text-blue-100 font-bold">คะแนนรวม</div>
+              <div id="rt-live-score-big" class="text-xl sm:text-2xl font-extrabold leading-none mt-0.5">0 / 30</div>
+            </div>
+            <div>
+              <div id="rt-live-tool-label" class="text-xs sm:text-sm font-extrabold text-cyan-300">Thai-MoCA Real-Time Form</div>
+              <div id="rt-live-edu-bonus" class="text-[11px] text-slate-300 mt-0.5">กดให้คะแนนทีละข้อด้านล่าง ระบบจะรวมคะแนนและแปลผลอัตโนมัติ</div>
+            </div>
+          </div>
+          <div class="w-full sm:w-56">
+            <div class="flex justify-between text-[11px] font-bold text-slate-300 mb-1">
+              <span>ความคืบหน้าคะแนน</span>
+              <span id="rt-live-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-700 overflow-hidden">
+              <div id="rt-live-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Interactive Item-by-Item Form Container -->
+        <div id="rt-form-container" class="space-y-3"></div>
+
+        <!-- Real-Time ADL/IADL Quick Checklist -->
+        <div class="rounded-xl p-3.5 sm:p-4 bg-slate-50 border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="home" class="w-4 h-4 text-emerald-600"></i>
+              แบบคัดกรองกิจวัตรประจำวันแบบ Real-time (IADL / BADL) — แตะข้อที่ผู้ป่วยเริ่มทำเองไม่ได้
+            </h4>
+            <span id="adl-impaired-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ปกติ (0 ข้อบกพร่อง)</span>
+          </div>
+          <div id="adl-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Dynamic Result Box -->
+        <div id="screen-result" class="rounded-xl p-4 border-2 transition-all"></div>
+      </div>
+
+      <!-- Comparison Table: MoCA vs MMSE-Thai 2002 vs TMSE -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i>
+          เปรียบเทียบแบบประเมินมาตรฐานในประเทศไทย (Thai Dementia CPG)
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-bold">แบบประเมิน</th>
+                <th class="p-2.5 font-bold">จุดตัดผิดปกติ (Cutoff)</th>
+                <th class="p-2.5 font-bold">Domains ที่ประเมิน</th>
+                <th class="p-2.5 font-bold">จุดเด่น &amp; ข้อจำกัดทางคลินิก</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-blue-50/40">
+                <td class="p-2.5 font-bold text-blue-900">Thai-MoCA<br><span class="text-[11px] font-medium text-blue-600">(เต็ม 30 คะแนน)</span></td>
+                <td class="p-2.5">
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">&lt; 25 คะแนน</span>
+                  <div class="text-[11px] text-slate-600 mt-1">บวก <b>+1 คะแนน</b> หากการศึกษา ≤ 6 ปี (สูงสุดไม่เกิน 30)</div>
+                </td>
+                <td class="p-2.5 text-slate-700">Visuospatial/Executive (5), Naming (3), Attention (6), Language (3), Abstraction (2), Delayed Recall (5), Orientation (6)</td>
+                <td class="p-2.5">
+                  <span class="text-emerald-700 font-bold">ความไวสูงมากสำหรับ MCI, VaD, PDD/DLB</span> (ประเมิน Executive &amp; Visuospatial ดี) ใช้เวลา ~10–15 นาที
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="p-2.5 font-bold text-indigo-900">MMSE-Thai 2002<br><span class="text-[11px] font-medium text-indigo-600">(เต็ม 23 หรือ 30)</span></td>
+                <td class="p-2.5 space-y-1">
+                  <div>• ไม่ได้เรียน (เต็ม 23): <span class="font-bold text-rose-700">&lt; 14</span></div>
+                  <div>• ประถมศึกษา (เต็ม 30): <span class="font-bold text-rose-700">&lt; 17</span></div>
+                  <div>• สูงกว่าประถม (เต็ม 30): <span class="font-bold text-rose-700">&lt; 22</span></div>
+                </td>
+                <td class="p-2.5 text-slate-700">Orientation (10), Registration (3), Attention/Calc (5), Recall (3), Language (8), Visuoconstruction (1)</td>
+                <td class="p-2.5">
+                  <span class="text-amber-700 font-bold">ความไวต่ำต่อ MCI</span> (Ceiling effect สูง) เหมาะสำหรับคัดกรอง Dementia และติดตามความรุนแรง (Mild 20–26, Mod 10–19, Severe &lt;10)
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="p-2.5 font-bold text-teal-900">TMSE<br><span class="text-[11px] font-medium text-teal-600">(เต็ม 30 คะแนน)</span></td>
+                <td class="p-2.5">
+                  <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-bold">&lt; 24 คะแนน</span>
+                  <div class="text-[11px] text-slate-600 mt-1">ใช้แพร่หลายใน รพ.ชุมชน/รพ.ศูนย์ของไทย</div>
+                </td>
+                <td class="p-2.5 text-slate-700">Orientation (6), Registration (3), Attention (5), Calculation (3), Language (10), Recall (3)</td>
+                <td class="p-2.5">
+                  เหมาะกับบริบทคนไทย ทำเร็ว 5–10 นาที แต่ความไวต่อ MCI ต่ำกว่า Thai-MoCA
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Clinical Pearls: MCI vs Dementia & Cueing -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200">
+          <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-2 mb-2">
+            <i data-lucide="git-compare" class="w-4 h-4 text-emerald-700"></i>
+            เกณฑ์แยก MCI vs Dementia (DSM-5)
+          </h4>
+          <ul class="text-xs sm:text-sm text-emerald-950 space-y-1.5 list-disc pl-4">
+            <li><b>MCI (Mild Neurocognitive Disorder):</b> มีความบกพร่องทางปริชานอย่างน้อย 1 ด้าน แต่<b>ไม่รบกวนความสามารถในการช่วยเหลือตนเอง</b> (Basic &amp; Instrumental ADL ปกติ แต่อาจต้องใช้ความพยายามมากขึ้น)</li>
+            <li><b>Dementia (Major Neurocognitive Disorder):</b> ความบกพร่องทางปริชาน<b>รบกวนกิจวัตรประจำวัน (Impaired IADL/BADL)</b> เช่น จัดการเงิน กินยา เดินทางเองไม่ได้ และต้องไม่ใช่จากภาวะ Delirium หรือ Depression</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-4 bg-indigo-50 border border-indigo-200">
+          <h4 class="font-bold text-indigo-900 text-sm flex items-center gap-2 mb-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-700"></i>
+            Clinical Pearl: การใช้คำใบ้ (Cueing) ใน Delayed Recall
+          </h4>
+          <ul class="text-xs sm:text-sm text-indigo-950 space-y-1.5 list-disc pl-4">
+            <li><b>ใบ้แล้วก็ยังจำไม่ได้ (Encoding / Storage Deficit):</b> ชี้บ่งความเสียหายที่ Hippocampus → พบบ่อยใน <b>Alzheimer's Disease (AD)</b></li>
+            <li><b>ใบ้หมวดหมู่/ตัวเลือกแล้วจำได้ (Retrieval Deficit):</b> ความเสียหายที่ Frontal-Subcortical circuit → พบบ่อยใน <b>Vascular Dementia, PDD/DLB, Depression</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LAB & RADIOLOGY (CT / MRI DEMENTIA PROTOCOL) ==================== -->
+    <section id="tab-imaging" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-purple-100 text-purple-700 shrink-0"><i data-lucide="scan-eye" class="w-5 h-5"></i></span>
+          การส่งตรวจทางห้องปฏิบัติการ, MRI Dementia Protocol &amp; การแปลผลภาพรังสี
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">เป้าหมายหลัก: 1) แยกสาเหตุที่รักษาหายได้ (Reversible causes) และ 2) ประเมินรูปแบบสมองฝ่อ/หลอดเลือดเพื่อจำแนก Subtype</p>
+      </div>
+
+      <!-- Lab Workup Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
+          <h3 class="text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-2 mb-2.5">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-600"></i>
+            Routine Labs (ส่งตรวจทุกราย — Class I)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100"><b>CBC:</b> ซีด, ติดเชื้อ, MCV สูง (B12/Folate)</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100"><b>BUN / Cr / eGFR:</b> Uremia &amp; วางแผนปรับขนาดยา</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100"><b>Electrolytes + Ca²⁺:</b> Hyponatremia, Hypercalcemia</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100"><b>LFT:</b> Hepatic encephalopathy &amp; วางแผนยา</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100"><b>TSH / Free T4:</b> Hypothyroidism (รักษาหายได้)</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-100"><b>Vitamin B12 (± Folate):</b> ภาวะขาด B12</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 sm:col-span-2"><b>FBS / HbA1c &amp; Lipid Profile:</b> ประเมิน Vascular Risk Factors</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-purple-500">
+          <h3 class="text-sm sm:text-base font-bold text-purple-900 flex items-center gap-2 mb-2.5">
+            <i data-lucide="dna" class="w-4 h-4 text-purple-600"></i>
+            Targeted Labs &amp; AD Biomarkers (ส่งเมื่อมีข้อบ่งชี้)
+          </h3>
+          <ul class="text-xs text-slate-700 space-y-2">
+            <li class="p-2.5 rounded-lg bg-purple-50/60 border border-purple-100"><b>Anti-HIV, VDRL/TPHA:</b> เมื่อมีปัจจัยเสี่ยง, อายุน้อย (&lt;65 ปี), หรืออาการทรุดเร็ว</li>
+            <li class="p-2.5 rounded-lg bg-purple-50/60 border border-purple-100"><b>Autoimmune / Paraneoplastic Panel, EEG, CSF:</b> สงสัย Rapidly Progressive Dementia (RPD), Autoimmune encephalitis, CJD</li>
+            <li class="p-2.5 rounded-lg bg-purple-50/60 border border-purple-100"><b>AD Biomarkers (ก่อนให้ Anti-Amyloid mAb):</b> CSF Aβ42/40 ratio ต่ำ + p-tau181 สูง, Plasma p-tau217, หรือ Amyloid PET + <b>APOE ε4 genotyping</b> (ประเมินความเสี่ยง ARIA)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CT vs MRI & MRI Dementia Protocol -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-purple-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-purple-600"></i>
+            CT vs MRI Brain — MRI Dementia Protocol (1.5T / 3T Preferred)
+          </h3>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-800">CT ใช้เมื่อทำ MRI ไม่ได้ / ฉุกเฉิน Rule out SDH, Tumor, NPH</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="font-extrabold text-blue-900 mb-1">1. 3D T1-Weighted (Coronal-Oblique)</div>
+            <p class="text-slate-700">ตัดตั้งฉากกับแกนยาว Hippocampus เพื่อประเมิน <b>MTA Score</b>, <b>GCA</b> และ <b>Koedam Score</b> (Parietal/Precuneus)</p>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="font-extrabold text-indigo-900 mb-1">2. T2 / FLAIR</div>
+            <p class="text-slate-700">ประเมิน White Matter Hyperintensities (<b>Fazekas Scale</b>), Lacunar/Strategic infarcts และ <b>ARIA-E</b> (Edema/Effusion)</p>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="font-extrabold text-rose-900 mb-1">3. SWI / T2* GRE</div>
+            <p class="text-slate-700">ตรวจหา <b>Cerebral Microbleeds (CMBs)</b>: Lobar = CAA (เสี่ยงเลือดออก/ARIA-H), Deep/Basal ganglia = HTN, Superficial siderosis</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="font-extrabold text-amber-900 mb-1">4. DWI / ADC</div>
+            <p class="text-slate-700">ตรวจหา Acute/Subacute Stroke และ <b>Creutzfeldt-Jakob Disease (CJD)</b> (Cortical ribboning, Basal ganglia/Pulvinar sign)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive MRI Visual Rating Scale Interpreter -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-purple-600"></i>
+          <h3 class="text-base font-bold text-slate-900">เครื่องมือแปลผล MRI Visual Rating Scales แบบ Real-time</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div>
+            <label for="mri-age" class="block text-[11px] font-bold text-slate-700 mb-1">อายุผู้ป่วย</label>
+            <select id="mri-age" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white min-h-[44px]">
+              <option value="under75">&lt; 75 ปี</option>
+              <option value="75plus">≥ 75 ปี</option>
+            </select>
+          </div>
+          <div>
+            <label for="mri-mta" class="block text-[11px] font-bold text-slate-700 mb-1">MTA (Scheltens 0–4)</label>
+            <select id="mri-mta" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white min-h-[44px]">
+              <option value="0">0 — ปกติ</option>
+              <option value="1">1 — Choroid fissure กว้าง</option>
+              <option value="2" selected>2 — Temporal horn กว้าง</option>
+              <option value="3">3 — Hippocampus ฝ่อปานกลาง</option>
+              <option value="4">4 — Hippocampus ฝ่อรุนแรง</option>
+            </select>
+          </div>
+          <div>
+            <label for="mri-fazekas" class="block text-[11px] font-bold text-slate-700 mb-1">Fazekas (WMH 0–3)</label>
+            <select id="mri-fazekas" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white min-h-[44px]">
+              <option value="0">0 — ไม่มีรอยโรค</option>
+              <option value="1" selected>1 — จุดเล็กกระจาย (Punctate)</option>
+              <option value="2">2 — เริ่มรวมกัน (Beginning confluent)</option>
+              <option value="3">3 — รวมเป็นปื้นใหญ่ (Confluent)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mri-gca" class="block text-[11px] font-bold text-slate-700 mb-1">GCA (Global 0–3)</label>
+            <select id="mri-gca" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white min-h-[44px]">
+              <option value="0">0 — ปกติ</option>
+              <option value="1" selected>1 — ร่องสมองเปิดเล็กน้อย</option>
+              <option value="2">2 — เนื้อสมองฝ่อปานกลาง</option>
+              <option value="3">3 — ฝ่อรุนแรง (Knife-blade)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mri-koedam" class="block text-[11px] font-bold text-slate-700 mb-1">Koedam (Parietal 0–3)</label>
+            <select id="mri-koedam" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white min-h-[44px]">
+              <option value="0">0 — ปกติ</option>
+              <option value="1">1 — Parietal กว้างเล็กน้อย</option>
+              <option value="2">2 — ฝ่อปานกลาง</option>
+              <option value="3">3 — ฝ่อรุนแรง (PCA)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mri-evans" class="block text-[11px] font-bold text-slate-700 mb-1">Evans Index</label>
+            <select id="mri-evans" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white min-h-[44px]">
+              <option value="normal">&lt; 0.30 (ปกติ)</option>
+              <option value="high">≥ 0.30 (Ventriculomegaly)</option>
+            </select>
+          </div>
+        </div>
+        <div id="mri-result" class="mt-4 rounded-xl p-4 bg-purple-50 border border-purple-200 text-xs sm:text-sm space-y-1.5"></div>
+      </div>
+
+      <!-- Subtype Radiological Pattern Table -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <i data-lucide="grid" class="w-4 h-4 text-purple-600"></i>
+          รูปแบบภาพรังสีจำเพาะตามชนิดของโรคสมองเสื่อม (Pattern Recognition)
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[580px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-bold">Subtype</th>
+                <th class="p-2.5 font-bold">ลักษณะเด่นบน MRI Brain</th>
+                <th class="p-2.5 font-bold">จุดเน้นสำคัญในการแปลผล</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2.5 font-bold text-blue-900">Alzheimer's Disease (AD)</td>
+                <td class="p-2.5"><b>Medial Temporal Atrophy (MTA)</b> เด่น (Hippocampus/Entorhinal) ± Posterior Parietal/Precuneus (Koedam เด่นใน Early-onset AD)</td>
+                <td class="p-2.5">MTA ≥ 2 (อายุ &lt;75 ปี) หรือ ≥ 3 (อายุ ≥75 ปี) ถือว่าผิดปกติ</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-amber-900">Vascular Dementia (VaD)</td>
+                <td class="p-2.5"><b>Fazekas 2–3</b> (Confluent WMH), Multiple lacunar infarcts, Strategic infarcts (Thalamus, Angular gyrus, Caudate), Deep microbleeds</td>
+                <td class="p-2.5">พบร่วมกับ AD บ่อยมาก (Mixed Dementia) → คุม BP/Lipid/Antiplatelet เข้มงวด</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-rose-900">Frontotemporal (FTLD)</td>
+                <td class="p-2.5"><b>Asymmetric Frontal &amp; Anterior Temporal Atrophy</b> ("Knife-blade" gyri), เหลือ Posterior cortex ปกติ</td>
+                <td class="p-2.5">แยกจาก AD ได้ดีเมื่อเทียบ Frontal/Anterior temporal กับ Posterior/Parietal</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-teal-900">Lewy Body (DLB / PDD)</td>
+                <td class="p-2.5"><b>Relative preservation of Medial Temporal Lobe</b> (Hippocampus ฝ่อน้อยกว่า AD ในความรุนแรงเท่ากัน)</td>
+                <td class="p-2.5">หากสงสัยอาจใช้ DaTscan (ลด uptake ที่ Striatum) หรือ FDG-PET (Cingulate island sign)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold text-emerald-900">NPH (รักษาหายได้!)</td>
+                <td class="p-2.5"><b>Evans Index ≥ 0.30</b>, Callosal angle แหลม (&lt;90°), <b>DESH sign</b> (Tight high convexity + Sylvian fissure กว้าง)</td>
+                <td class="p-2.5">Triad: เดินซอยเท้า (Gait apraxia) + กลั้นปัสสาวะไม่ได้ + ความจำเสื่อม → ส่งประเมิน Tap test / VP shunt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TREATMENT (MCI & DEMENTIA + COR/LOE) ==================== -->
+    <section id="tab-treatment" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-emerald-100 text-emerald-700 shrink-0"><i data-lucide="award" class="w-5 h-5"></i></span>
+          แนวทางการรักษาภาวะ MCI &amp; โรคสมองเสื่อม + Level of Evidence (COR / LOE)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">อ้างอิงแนวทางเวชปฏิบัติภาวะสมองเสื่อม (Thai Dementia CPG, EAN/EFNS, AAN, NIA-AA &amp; Anti-Amyloid AUR 2023–2025)</p>
+      </div>
+
+      <!-- MCI vs Dementia Treatment Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-amber-500 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-600"></i>
+              1. การรักษาภาวะ MCI (Mild Cognitive Impairment)
+            </h3>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">ป้องกันการเปลี่ยนเป็น Dementia</span>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Non-Pharmacological (หลักสำคัญ — Class I, Level A/B)
+            </div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-700">
+              <li><b>ออกกำลังกายแบบแอโรบิก:</b> ≥ 150 นาที/สัปดาห์ + Resistance training (หลักฐานแข็งแรงที่สุดในการชะลอ MCI)</li>
+              <li><b>FINGER Multidomain Model:</b> อาหาร MIND/Mediterranean, ฝึกสมอง (Cognitive training), เข้าสังคม</li>
+              <li><b>คุมปัจจัยเสี่ยงหลอดเลือด &amp; ประสาทสัมผัส:</b> คุม BP (&lt;130/80), DM, LDL, หยุดบุหรี่, รักษา OSA, ใส่เครื่องช่วยฟัง</li>
+              <li><b>Medication Review:</b> หยุดยา Anticholinergics (ACB score 3), Benzodiazepines, ยานอนหลับ</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm">
+            <div class="font-bold text-rose-900 mb-1 flex items-center gap-1.5">
+              <i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i> ยากลุ่ม ChEIs &amp; Memantine ใน MCI ทั่วไป (Class III — ไม่แนะนำ)
+            </div>
+            <p class="text-slate-700">ไม่แนะนำให้ Donepezil, Rivastigmine, Galantamine หรือ Memantine เป็นประจำในผู้ป่วย MCI ที่ยังไม่ยืนยัน AD biomarker เพราะไม่ลดอัตราการเปลี่ยนเป็น Dementia อย่างมีนัยสำคัญ และเสี่ยงผลข้างเคียง GI/หัวใจ</p>
+          </div>
+          <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm">
+            <div class="font-bold text-purple-900 mb-1 flex items-center gap-1.5">
+              <i data-lucide="syringe" class="w-4 h-4 text-purple-600"></i> Disease-Modifying Therapy (Anti-Amyloid mAbs — Class IIa)
+            </div>
+            <p class="text-slate-700"><b>Lecanemab / Donanemab:</b> พิจารณาเฉพาะ <b>Amyloid-positive MCI due to AD หรือ Mild AD</b> (MMSE ≥20–22, CDR 0.5–1.0) ต้องยืนยัน Biomarker (Amyloid PET/CSF), ตรวจ <b>APOE ε4</b>, ไม่มีเลือดออก/Microbleeds &gt;4 จุด และไม่ได้ใช้ Anticoagulants</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-emerald-600 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="heart-pulse" class="w-5 h-5 text-emerald-600"></i>
+              2. การรักษาภาวะโรคสมองเสื่อม (Dementia Management)
+            </h3>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">Stepwise Approach</span>
+          </div>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="font-bold text-blue-900">ระยะเริ่มต้น – ปานกลาง (Mild to Moderate AD)</div>
+              <p class="text-slate-700 mt-0.5">เริ่มด้วย <b>Cholinesterase Inhibitor (ChEI)</b> ตัวใดตัวหนึ่ง (Donepezil, Rivastigmine, Galantamine) — <b>Class I, Level A</b> ค่อยๆ ปรับขนาดยา (Titrate) เพื่อลดอาการคลื่นไส้/อาเจียน</p>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="font-bold text-indigo-900">ระยะปานกลาง – รุนแรง (Moderate to Severe AD)</div>
+              <p class="text-slate-700 mt-0.5">ใช้ <b>Memantine</b> (NMDA antagonist) — <b>Class I, Level A</b> หรือ <b>Combination (ChEI + Memantine)</b> — <b>Class IIa, Level A/B</b> เพื่อชะลอการเสื่อมของ Cognition, ADL และลด BPSD</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-bold text-amber-900">การจัดการปัญหาพฤติกรรมและอารมณ์ (BPSD — DICE Approach)</div>
+              <p class="text-slate-700 mt-0.5"><b>1st-line คือ Non-pharmacologic เสมอ</b> (DICE: Describe, Investigate หา Pain/UTI/Constipation, Create แผนปรับสิ่งแวดล้อม, Evaluate) หากอาการรุนแรง/อันตราย พิจารณา <b>SSRI</b> (Sertraline/Citalopram) สำหรับซึมเศร้า/กระสับกระส่าย หรือ <b>Antipsychotic ขนาดต่ำระยะสั้น</b> (มี Black Box Warning เพิ่มอัตราตายและ Stroke)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COR & LOE Filterable Evidence Matrix -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-5 h-5 text-blue-600"></i>
+            ตารางระดับคำแนะนำและหลักฐานเชิงประจักษ์ (Class of Recommendation &amp; Level of Evidence)
+          </h3>
+          <div id="cor-filters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-cor="all" class="cor-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white min-h-[36px]">ทั้งหมด</button>
+            <button type="button" data-cor="I" class="cor-filter-btn px-3 py-1.5 rounded-full text-xs font-bold badge-class1 min-h-[36px]">Class I (แนะนำชัดเจน)</button>
+            <button type="button" data-cor="II" class="cor-filter-btn px-3 py-1.5 rounded-full text-xs font-bold badge-class2a min-h-[36px]">Class IIa / IIb</button>
+            <button type="button" data-cor="III" class="cor-filter-btn px-3 py-1.5 rounded-full text-xs font-bold badge-class3 min-h-[36px]">Class III (ไม่แนะนำ/ห้าม)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[620px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-bold">การรักษา / ยา (Intervention)</th>
+                <th class="p-2.5 font-bold">ข้อบ่งชี้ / ภาวะ</th>
+                <th class="p-2.5 font-bold text-center">Class (COR)</th>
+                <th class="p-2.5 font-bold text-center">Level (LOE)</th>
+                <th class="p-2.5 font-bold">รายละเอียดทางคลินิก</th>
+              </tr>
+            </thead>
+            <tbody id="cor-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SUBTYPE SELECTION & DOSING ==================== -->
+    <section id="tab-subtypes" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-indigo-100 text-indigo-700 shrink-0"><i data-lucide="pill" class="w-5 h-5"></i></span>
+          Drug Selection ตาม Subtype &amp; ตารางขนาดยา การปรับยา และวิธีบริหารยา
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">เลือก Subtype ด้านล่างเพื่อดูแนวทางการเลือกยา First-line, Second-line และยาที่ต้องหลีกเลี่ยง</p>
+      </div>
+
+      <!-- Interactive Subtype Selector -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-indigo-600">
+        <div id="subtype-btns" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
+          <button type="button" data-subtype="ad" class="subtype-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm min-h-[44px]">Alzheimer's (AD)</button>
+          <button type="button" data-subtype="vad" class="subtype-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-400 min-h-[44px]">Vascular (VaD)</button>
+          <button type="button" data-subtype="dlb" class="subtype-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-400 min-h-[44px]">DLB / PDD</button>
+          <button type="button" data-subtype="ftd" class="subtype-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-400 min-h-[44px]">Frontotemporal (FTD)</button>
+          <button type="button" data-subtype="mixed" class="subtype-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-400 col-span-2 sm:col-span-1 min-h-[44px]">Mixed Dementia</button>
+        </div>
+        <div id="subtype-detail" class="rounded-xl bg-slate-50 border border-slate-200 p-4"></div>
+      </div>
+
+      <!-- Complete Dosing & Administration Table -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-blue-600"></i>
+            ตารางขนาดยา การปรับขนาดยา (Titration) และวิธีบริหารยาโรคสมองเสื่อม
+          </h3>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">กฎเหล็ก: หยุด Rivastigmine / Galantamine &gt; 3 วัน ต้องเริ่ม Titrate ใหม่ตั้งแต่ต้น!</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[650px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-bold">ชื่อยา &amp; กลไก</th>
+                <th class="p-2.5 font-bold">ขนาดเริ่มต้น (Initial)</th>
+                <th class="p-2.5 font-bold">การปรับขนาดยา (Titration) &amp; เป้าหมาย</th>
+                <th class="p-2.5 font-bold">วิธีบริหารยา &amp; ข้อควรระวังเฉพาะ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-blue-50/30">
+                <td class="p-2.5 font-bold text-blue-900">Donepezil<br><span class="text-[11px] font-medium text-slate-500">Reversible AChEI (t½ ~70 ชม.)</span></td>
+                <td class="p-2.5">5 mg PO OD<br><span class="text-[11px] text-slate-500">(ผู้สูงอายุเปราะบาง: 2.5 mg OD)</span></td>
+                <td class="p-2.5">คงไว้ 4–6 สัปดาห์ → เพิ่มเป็น <b>10 mg OD</b><br><span class="text-[11px] text-slate-600">Severe AD: อาจเพิ่มเป็น 23 mg OD หลังได้ 10 mg ≥3 เดือน (GI AEs สูง)</span></td>
+                <td class="p-2.5">กินก่อนนอนหรือตอนเช้า (พร้อมหรือไม่พร้อมอาหารก็ได้) • <b>หากฝันร้าย/นอนไม่หลับ ให้ย้ายมากินตอนเช้า</b> • ระวังหัวใจเต้นช้า</td>
+              </tr>
+              <tr class="hover:bg-blue-50/30">
+                <td class="p-2.5 font-bold text-teal-900">Rivastigmine (Oral)<br><span class="text-[11px] font-medium text-slate-500">Dual AChEI + BuChEI</span></td>
+                <td class="p-2.5">1.5 mg PO BID<br><span class="text-[11px] text-slate-500">(พร้อมอาหารเช้า-เย็น)</span></td>
+                <td class="p-2.5">เพิ่มครั้งละ 1.5 mg BID ทุก ≥2–4 สัปดาห์ → เป้าหมาย <b>3–6 mg BID</b> (Max 12 mg/วัน)</td>
+                <td class="p-2.5"><b>ต้องกินพร้อมอาหารเสมอ</b> ลดอาการคลื่นไส้/อาเจียน • หยุดยา &gt;3 วัน ต้องเริ่ม 1.5 mg BID ใหม่</td>
+              </tr>
+              <tr class="hover:bg-blue-50/30 bg-teal-50/30">
+                <td class="p-2.5 font-bold text-teal-900">Rivastigmine Patch<br><span class="text-[11px] font-medium text-teal-700">Transdermal 24 hr</span></td>
+                <td class="p-2.5">4.6 mg/24 hr แปะวันละ 1 แผ่น</td>
+                <td class="p-2.5">หลัง ≥4 สัปดาห์ → <b>9.5 mg/24 hr</b> (Min effective dose) → หลัง ≥4 สัปดาห์ อาจเพิ่มเป็น <b>13.3 mg/24 hr</b> (Severe AD)</td>
+                <td class="p-2.5"><b>GI AEs น้อยกว่าแบบกินมาก!</b> แปะหลังส่วนบน/อก/ต้นแขน เปลี่ยนทุก 24 ชม. สลับตำแหน่ง (ห้ามซ้ำจุดเดิมภายใน 14 วัน) • แปลงจากยากิน: &lt;6 mg/d → 4.6 mg patch; 6–12 mg/d → 9.5 mg patch</td>
+              </tr>
+              <tr class="hover:bg-blue-50/30">
+                <td class="p-2.5 font-bold text-indigo-900">Galantamine ER<br><span class="text-[11px] font-medium text-slate-500">AChEI + Nicotinic modulator</span></td>
+                <td class="p-2.5">8 mg PO OD (เช้า)</td>
+                <td class="p-2.5">หลัง ≥4 สัปดาห์ → <b>16 mg OD</b> (ทนยาได้ดีที่สุด) → หลัง ≥4 สัปดาห์ Max <b>24 mg OD</b></td>
+                <td class="p-2.5">กินพร้อมอาหารเช้า + ดื่มน้ำเพียงพอ • <b>ห้ามใช้ใน CrCl &lt;9 mL/min หรือ Child-Pugh C</b> • หยุด ≥3 วัน เริ่ม 8 mg ใหม่</td>
+              </tr>
+              <tr class="hover:bg-blue-50/30">
+                <td class="p-2.5 font-bold text-emerald-900">Memantine<br><span class="text-[11px] font-medium text-slate-500">NMDA Antagonist</span></td>
+                <td class="p-2.5">IR: 5 mg PO OD<br>XR: 7 mg PO OD</td>
+                <td class="p-2.5"><b>IR (เพิ่มทุก 1 สัปดาห์):</b> Wk1: 5 mg OD → Wk2: 5 mg BID → Wk3: 10 mg เช้า + 5 mg เย็น → Wk4+: <b>10 mg BID (20 mg/d)</b><br><b>XR:</b> เพิ่ม 7 mg/wk → <b>28 mg OD</b></td>
+                <td class="p-2.5">ใช้ใน Moderate–Severe AD (เดี่ยวหรือร่วมกับ ChEI) • <b>CrCl 5–29 mL/min: ลด Max เป็น IR 5 mg BID หรือ XR 14 mg OD</b></td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-purple-50/20">
+                <td class="p-2.5 font-bold text-purple-900">Lecanemab<br><span class="text-[11px] font-medium text-purple-600">Anti-Aβ Protofibril mAb</span></td>
+                <td class="p-2.5">10 mg/kg IV q2wk</td>
+                <td class="p-2.5">หยด IV ~1 ชม. ทุก 2 สัปดาห์ นาน 18 เดือน (หลังจากนั้นอาจพิจารณาทุก 4 สัปดาห์)</td>
+                <td class="p-2.5">เฉพาะ Amyloid+ MCI / Mild AD • <b>MRI เฝ้าระวัง ARIA ก่อนเข็มที่ 1, 5, 7, 14</b> • หลีกเลี่ยง Anticoagulants</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-purple-50/20">
+                <td class="p-2.5 font-bold text-purple-900">Donanemab<br><span class="text-[11px] font-medium text-purple-600">Anti-Aβ Plaque mAb</span></td>
+                <td class="p-2.5">350 mg → 700 mg → 1050 mg (หรือ 700 mg ×3) IV q4wk</td>
+                <td class="p-2.5">เป้าหมาย <b>1400 mg IV q4wk</b> (หยด ~30 นาที) • พิจารณาหยุดยาเมื่อ Amyloid PET เคลียร์แล้ว</td>
+                <td class="p-2.5">เฉพาะ Amyloid+ MCI / Mild AD • <b>MRI เฝ้าระวัง ARIA ก่อนเข็มที่ 1, 2, 3, (4), 7</b> • ตรวจ APOE ε4 ก่อนเริ่ม</td>
+              </tr>
+              <tr class="hover:bg-amber-50/40">
+                <td class="p-2.5 font-bold text-amber-900">BPSD Agents<br><span class="text-[11px] font-medium text-slate-500">SSRI / Atypical AP</span></td>
+                <td class="p-2.5">Sertraline 25 mg OD<br>Quetiapine 12.5–25 mg HS<br>Risperidone 0.25 mg OD<br>Brexpiprazole 0.5 mg OD</td>
+                <td class="p-2.5">Sertraline 50–100 mg/d • Citalopram Max <b>20 mg/d</b> (อายุ &gt;60 ปี, เสี่ยง QTc) • Quetiapine 25–100 mg/d • Risperidone Max 1–2 mg/d • Brexpiprazole 2 mg/d (AD agitation)</td>
+                <td class="p-2.5"><b>Black Box Warning (Antipsychotics):</b> เพิ่มอัตราตาย 1.6–1.7 เท่า &amp; Stroke • <b>ใน DLB/PDD ใช้ได้เฉพาะ Quetiapine (ห้าม Risperidone/Haloperidol!)</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DEMENTIA EMERGENCIES ==================== -->
+    <section id="tab-emergency" class="tab-panel hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-rose-950 flex items-center gap-2">
+            <span class="p-1.5 rounded-lg bg-rose-100 text-rose-700 shrink-0"><i data-lucide="siren" class="w-5 h-5"></i></span>
+            ภาวะฉุกเฉินที่พบร่วมกับโรคสมองเสื่อม &amp; แนวทางการจัดการเร่งด่วน
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">ประเมินหาสาเหตุเฉียบพลันที่แก้ไขได้ก่อนเสมอ และระวังกับดักทางเภสัชวิทยาในผู้ป่วยสมองเสื่อม</p>
+        </div>
+        <div id="em-filters" class="flex flex-wrap gap-1.5">
+          <button type="button" data-em="all" class="em-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-rose-700 text-white min-h-[36px]">ทั้งหมด (6 ภาวะ)</button>
+          <button type="button" data-em="neuro" class="em-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 min-h-[36px]">Neuro / Psych</button>
+          <button type="button" data-em="drug" class="em-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 min-h-[36px]">Drug-Induced / ARIA</button>
+          <button type="button" data-em="med" class="em-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 min-h-[36px]">Medical / Trauma</button>
+        </div>
+      </div>
+
+      <div id="emergency-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 6: OPD CASE & DRUG ADJUSTMENT ==================== -->
+    <section id="tab-opd" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-cyan-100 text-cyan-800 shrink-0"><i data-lucide="stethoscope" class="w-5 h-5"></i></span>
+          OPD Case Simulator: การเลือกยา &amp; ปรับขนาดยาในคลินิกผู้ป่วยนอก
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">ฝึกตัดสินใจจากกรณีศึกษา OPD จริง 4 เคส พร้อมเหตุผลทางเภสัชวิทยาและแนวทางการปรับยาเมื่อเกิดผลข้างเคียง</p>
+      </div>
+
+      <!-- Interactive OPD Case Simulator -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-cyan-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div id="opd-case-tabs" class="flex flex-wrap gap-2">
+            <button type="button" data-case="0" class="opd-case-btn px-3 py-2 rounded-lg text-xs font-bold bg-cyan-600 text-white min-h-[40px]">Case 1: Mild AD + Bradycardia</button>
+            <button type="button" data-case="1" class="opd-case-btn px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 min-h-[40px]">Case 2: Mod AD + ฝันร้าย/น้ำหนักลด</button>
+            <button type="button" data-case="2" class="opd-case-btn px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 min-h-[40px]">Case 3: DLB + ภาพหลอน</button>
+            <button type="button" data-case="3" class="opd-case-btn px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 min-h-[40px]">Case 4: Mixed + CKD Stage 4</button>
+          </div>
+          <span id="opd-score-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">ตอบถูกแล้ว: 0 / 4 เคส</span>
+        </div>
+
+        <div id="opd-case-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Practical OPD Adjustment Protocols -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-blue-500">
+          <h4 class="font-bold text-blue-950 text-sm flex items-center gap-1.5 mb-2">
+            <i data-lucide="repeat" class="w-4 h-4 text-blue-600"></i> การเปลี่ยนยากลุ่ม ChEI (Switching)
+          </h4>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+            <li><b>เปลี่ยนเพราะไม่ได้ผล (Lack of efficacy):</b> สามารถเปลี่ยนข้ามตัวได้ทันที (Direct overnight switch) โดยเริ่มที่ขนาดเริ่มต้นของยาใหม่</li>
+            <li><b>เปลี่ยนเพราะผลข้างเคียง (Adverse effects):</b> พักยา (Washout) 1–7 วันจนอาการดีขึ้น (หรือ ~5 half-lives สำหรับ Donepezil หากมี Bradycardia) แล้วเริ่มยาใหม่ขนาดต่ำสุด</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-500">
+          <h4 class="font-bold text-amber-950 text-sm flex items-center gap-1.5 mb-2">
+            <i data-lucide="wrench" class="w-4 h-4 text-amber-600"></i> แก้ไขผลข้างเคียงพบบ่อยที่ OPD
+          </h4>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+            <li><b>คลื่นไส้/อาเจียน/ท้องเสีย:</b> กินพร้อมอาหาร, ลดขนาดยาลง 1 ขั้นชั่วคราว, หรือเปลี่ยนเป็น <b>Rivastigmine Patch</b></li>
+            <li><b>นอนไม่หลับ / ฝันร้าย (Vivid dreams):</b> ย้าย Donepezil จากก่อนนอนมากิน<b>ตอนเช้า</b></li>
+            <li><b>น้ำหนักลด (&lt;50 kg):</b> ติดตามน้ำหนักทุก visit, เสริมโภชนาการ, ลดขนาดยาหรือใช้ Patch 4.6 mg</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-500">
+          <h4 class="font-bold text-rose-950 text-sm flex items-center gap-1.5 mb-2">
+            <i data-lucide="power-off" class="w-4 h-4 text-rose-600"></i> เกณฑ์พิจารณาหยุดยา (Deprescribing)
+          </h4>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+            <li>สมองเสื่อมระยะสุดท้าย (End-stage: ติดเตียง ไม่สื่อสาร กลืนลำบาก)</li>
+            <li>เกิดผลข้างเคียงรุนแรง (Syncope, HR &lt;50, AV block, GI bleed ซ้ำ)</li>
+            <li><b>วิธีหยุด:</b> ค่อยๆ ลดขนาดลง 50% ทุก 2–4 สัปดาห์ และเฝ้าระวังอาการถอนยา/BPSD กำเริบภายใน 4–6 สัปดาห์</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: AKI / CKD & LIVER FUNCTION ==================== -->
+    <section id="tab-organ" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-amber-100 text-amber-800 shrink-0"><i data-lucide="activity" class="w-5 h-5"></i></span>
+          การปรับขนาดยาและข้อควรระวังในภาวะ AKI, CKD และ Abnormal Liver Function
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">ป้อนค่าการทำงานของไต (CrCl) และตับ (Child-Pugh) เพื่อดูขนาดยาสูงสุดและคำเตือนเฉพาะรายทันที</p>
+      </div>
+
+      <!-- Interactive Organ Function Calculator -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-amber-500">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="organ-crcl" class="block text-xs font-bold text-slate-700 mb-1">1. ค่า Creatinine Clearance (CrCl: mL/min)</label>
+            <div class="flex items-center gap-3">
+              <input id="organ-crcl-range" type="range" min="5" max="100" value="45" class="flex-1 accent-blue-600 h-6" />
+              <input id="organ-crcl" type="number" min="1" max="150" value="45" class="w-20 rounded-lg border border-slate-300 px-2 py-1.5 text-sm font-extrabold text-center bg-white min-h-[44px]" />
+            </div>
+            <p id="organ-ckd-stage" class="text-[11px] font-bold text-blue-700 mt-1.5">CKD Stage 3a (CrCl 45 mL/min)</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="organ-aki" class="block text-xs font-bold text-slate-700 mb-1">2. ภาวะไตวายเฉียบพลัน (AKI)</label>
+            <select id="organ-aki" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white min-h-[44px]">
+              <option value="no">ไม่มีภาวะ AKI (Stable Renal Function)</option>
+              <option value="yes">มีภาวะ AKI (Acute Kidney Injury)</option>
+            </select>
+            <p class="text-[11px] text-slate-500 mt-1.5">AKI ทำให้การขับ Memantine &amp; Galantamine ลดลงเฉียบพลัน</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="organ-liver" class="block text-xs font-bold text-slate-700 mb-1">3. การทำงานของตับ (Child-Pugh Class)</label>
+            <select id="organ-liver" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white min-h-[44px]">
+              <option value="normal">ปกติ (Normal Liver Function)</option>
+              <option value="A">Child-Pugh Class A (Mild: 5–6 pts)</option>
+              <option value="B">Child-Pugh Class B (Moderate: 7–9 pts)</option>
+              <option value="C">Child-Pugh Class C (Severe: 10–15 pts)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Dosing Cards -->
+        <div id="organ-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Critical Clinical Pearls for Renal & Hepatic -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl p-4 bg-rose-50 border border-rose-200">
+          <h4 class="font-bold text-rose-900 text-sm flex items-center gap-2 mb-2">
+            <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600"></i> ข้อควรระวังสำคัญในภาวะ AKI &amp; CKD
+          </h4>
+          <ul class="text-xs sm:text-sm text-rose-950 space-y-1.5 list-disc pl-4">
+            <li><b>Memantine ขับออกทางไตเป็นหลัก (~48% ไม่เปลี่ยนแปลง):</b> เมื่อ CrCl &lt;30 mL/min ต้องลดขนาดสูงสุดเหลือ <b>IR 5 mg BID (10 mg/วัน)</b> หรือ <b>XR 14 mg OD</b> มิฉะนั้นเกิดสับสน ประสาทหลอน ง่วงซึม</li>
+            <li><b>Urine pH สูง (ด่าง, pH ≥8):</b> เช่นจาก Renal Tubular Acidosis, UTI จากเชื้อสร้าง Urease, หรือกิน Sodium bicarbonate/Acetazolamide ทำให้การขับ Memantine ลดลงถึง ~80%!</li>
+            <li><b>Galantamine:</b> ห้ามใช้เมื่อ CrCl &lt;9 mL/min และระวังสะสมในภาวะ AKI</li>
+            <li><b>Donepezil &amp; Rivastigmine Patch:</b> ปลอดภัยที่สุดใน CKD ขั้นสูง (ไม่ต้องปรับขนาดยาตามไต)</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-4 bg-amber-50 border border-amber-200">
+          <h4 class="font-bold text-amber-900 text-sm flex items-center gap-2 mb-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> ข้อควรระวังสำคัญใน Abnormal Liver Function
+          </h4>
+          <ul class="text-xs sm:text-sm text-amber-950 space-y-1.5 list-disc pl-4">
+            <li><b>Child-Pugh C (Severe Hepatic Impairment):</b> <b>ห้ามใช้ Galantamine และ Rivastigmine Oral</b>; หลีกเลี่ยง Rivastigmine Patch และ Memantine XR (ไม่มีข้อมูล)</li>
+            <li><b>Child-Pugh B (Moderate):</b> Galantamine สูงสุดไม่เกิน <b>16 mg/วัน</b>; Rivastigmine ให้เริ่มขนาดต่ำสุดและปรับช้าๆ (Patch คงที่ 4.6 mg/24h หากมีผลข้างเคียง)</li>
+            <li><b>แยก Hepatic Encephalopathy (HE):</b> ผู้ป่วยโรคตับที่มีอาการสับสน/ง่วงซึมเฉียบพลัน ต้องแยก HE (Asterixis, NH₃) ก่อนสรุปว่าเป็น Dementia แย่ลง</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: DDI CHECKER & COMORBIDITIES ==================== -->
+    <section id="tab-ddi" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-rose-100 text-rose-700 shrink-0"><i data-lucide="shield-alert" class="w-5 h-5"></i></span>
+          Drug-Drug Interaction (DDI) Checker &amp; โรคร่วมที่ต้องระมัดระวัง
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">ตรวจสอบปฏิกิริยาระหว่างยารักษาสมองเสื่อมกับยาประจำตัวผู้ป่วย และเช็ครายการโรคร่วมที่มีข้อควรระวัง</p>
+      </div>
+
+      <!-- Interactive DDI Checker -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-rose-600">
+        <div class="flex items-center gap-2 mb-3">
+          <i data-lucide="search-check" class="w-5 h-5 text-rose-600"></i>
+          <h3 class="text-base font-bold text-slate-900">เครื่องมือตรวจสอบปฏิกิริยาระหว่างยา (Interactive DDI Checker)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="ddi-drug-a" class="block text-xs font-bold text-slate-700 mb-1">1. ยาโรคสมองเสื่อม (Dementia Medication)</label>
+            <select id="ddi-drug-a" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold min-h-[44px] focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <option value="donepezil">Donepezil (CYP2D6 / 3A4)</option>
+              <option value="rivastigmine">Rivastigmine (Esterase hydrolysis — Non-CYP)</option>
+              <option value="galantamine">Galantamine (CYP2D6 / 3A4)</option>
+              <option value="memantine">Memantine (Renal excretion / NMDA)</option>
+              <option value="mab">Lecanemab / Donanemab (Anti-Amyloid mAb)</option>
+              <option value="antipsychotic">Quetiapine / Risperidone (BPSD)</option>
+            </select>
+          </div>
+          <div>
+            <label for="ddi-drug-b" class="block text-xs font-bold text-slate-700 mb-1">2. ยาที่ใช้ร่วมกัน (Co-Medication)</label>
+            <select id="ddi-drug-b" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold min-h-[44px] focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <option value="bb_ccb">Beta-blockers / Non-DHP CCB (Verapamil, Diltiazem) / Digoxin</option>
+              <option value="anticholinergic">Anticholinergics (Trihexyphenidyl, Oxybutynin, Amitriptyline, CPM)</option>
+              <option value="cyp_inh">CYP2D6/3A4 Inhibitors (Paroxetine, Fluoxetine, Ketoconazole, Clarithromycin)</option>
+              <option value="cyp_ind">CYP Inducers (Carbamazepine, Phenytoin, Rifampin)</option>
+              <option value="nsaid">NSAIDs (Ibuprofen, Naproxen, Diclofenac, Meloxicam)</option>
+              <option value="alkali">Urine Alkalinizers (Sodium Bicarbonate, Acetazolamide)</option>
+              <option value="nmda">NMDA Antagonists (Amantadine, Ketamine, Dextromethorphan)</option>
+              <option value="anticoag">Anticoagulants / Thrombolytics (Warfarin, DOACs, IV tPA/TNK)</option>
+              <option value="qt">QT-Prolonging Drugs (Amiodarone, Levofloxacin, Citalopram &gt;20mg)</option>
+            </select>
+          </div>
+        </div>
+        <div id="ddi-result" class="mt-4 rounded-xl p-4 border-2 transition-all"></div>
+      </div>
+
+      <!-- Anticholinergic Cognitive Burden (ACB Score 3) Alert -->
+      <div class="rounded-2xl p-4 bg-rose-50 border border-rose-200">
+        <h3 class="text-sm sm:text-base font-extrabold text-rose-900 flex items-center gap-2 mb-2">
+          <i data-lucide="ban" class="w-4 h-4 text-rose-600"></i>
+          กลุ่มยา Anticholinergic Cognitive Burden สูง (ACB Score = 3) — ควรหลีกเลี่ยง/หยุดใน MCI &amp; Dementia!
+        </h3>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Chlorpheniramine (CPM)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Hydroxyzine</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Diphenhydramine</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Amitriptyline / Nortriptyline</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Oxybutynin / Tolterodine</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Trihexyphenidyl / Benztropine</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Hyoscine (Buscopan)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200">Orphenadrine</span>
+        </div>
+        <p class="text-xs text-rose-900 mt-2"><b>เหตุผล:</b> ออกฤทธิ์ต้าน ChEIs โดยตรง (Pharmacodynamic antagonism), ทำให้ความจำแย่ลงเร็ว และกระตุ้นภาวะ Delirium</p>
+      </div>
+
+      <!-- Comorbidities Requiring Caution Matrix -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+          <i data-lucide="heart-crack" class="w-5 h-5 text-amber-600"></i>
+          ภาวะโรคร่วมที่ต้องระมัดระวังเป็นพิเศษระหว่างใช้ยาโรคสมองเสื่อม (7 โรคร่วมสำคัญ)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+            <div class="font-extrabold text-rose-900 flex items-center gap-1.5 mb-1"><i data-lucide="heart-pulse" class="w-4 h-4 text-rose-600"></i> 1. โรคหัวใจเต้นผิดจังหวะ (SSS / AV Block)</div>
+            <p class="text-slate-700">ChEIs กระตุ้น Vagal tone → เสี่ยง <b>Sinus bradycardia, AV block, Syncope, หกล้ม</b> • ควรตรวจ <b>Baseline ECG</b> ก่อนเริ่มยา (ระวังถ้า HR &lt;55–60 หรือ QTc &gt;450–470 ms)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="font-extrabold text-amber-900 flex items-center gap-1.5 mb-1"><i data-lucide="wind" class="w-4 h-4 text-amber-600"></i> 2. หอบหืด / ถุงลมโป่งพอง (Asthma / COPD)</div>
+            <p class="text-slate-700">ChEIs เพิ่มเสมหะและหลอดลมตีบ (Cholinomimetic) → ใช้ด้วยความระมัดระวังในรายที่คุมอาการไม่ได้ และเฝ้าระวัง Wheezing</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-200">
+            <div class="font-extrabold text-orange-900 flex items-center gap-1.5 mb-1"><i data-lucide="flame" class="w-4 h-4 text-orange-600"></i> 3. แผลในกระเพาะอาหาร / เลือดออกทางเดินอาหาร</div>
+            <p class="text-slate-700">ChEIs เพิ่มการหลั่งกรดในกระเพาะ → เสี่ยง PUD/UGIB โดยเฉพาะเมื่อใช้ร่วมกับ <b>NSAIDs/Aspirin</b> • พิจารณา PPI prophylaxis หรือใช้ Rivastigmine Patch</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200">
+            <div class="font-extrabold text-purple-900 flex items-center gap-1.5 mb-1"><i data-lucide="zap" class="w-4 h-4 text-purple-600"></i> 4. โรคลมชัก (Seizure Disorder)</div>
+            <p class="text-slate-700">ChEIs และ Memantine อาจลด Seizure threshold ได้เล็กน้อย (โดยเฉพาะใน AD ที่เสี่ยงชักอยู่แล้ว) • ระวัง DDI กับยากันชักกลุ่ม CYP inducer (CBZ, PHT)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200">
+            <div class="font-extrabold text-blue-900 flex items-center gap-1.5 mb-1"><i data-lucide="droplets" class="w-4 h-4 text-blue-600"></i> 5. ต่อมลูกหมากโต / ปัสสาวะคั่ง (BPH / Urinary Retention)</div>
+            <p class="text-slate-700">ChEIs อาจกระตุ้นกลั้นปัสสาวะไม่อยู่ (Urge incontinence) หรือ Bladder outflow obstruction • <b>ห้ามให้ Oxybutynin แก้ปัสสาวะเล็ด</b> (ใช้ Mirabegron หรือ Trospium แทน)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200">
+            <div class="font-extrabold text-teal-900 flex items-center gap-1.5 mb-1"><i data-lucide="scale" class="w-4 h-4 text-teal-600"></i> 6. น้ำหนักตัวน้อย (&lt;50 kg) &amp; ภาวะเปราะบาง</div>
+            <p class="text-slate-700">เสี่ยง GI toxicity, เบื่ออาหาร, น้ำหนักลดรุนแรง → เริ่มขนาดต่ำ (Donepezil 2.5–5 mg, Rivastigmine patch 4.6 mg) และชั่งน้ำหนักทุกครั้ง</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 sm:col-span-2 lg:col-span-3">
+            <div class="font-extrabold text-indigo-900 flex items-center gap-1.5 mb-1"><i data-lucide="user-x" class="w-4 h-4 text-indigo-600"></i> 7. โรคพาร์กินสัน / Parkinsonism / DLB</div>
+            <p class="text-slate-700">ChEIs (Rivastigmine/Donepezil) เป็นยาหลักช่วยความจำและภาพหลอน แต่อาจเพิ่มอาการสั่น (Tremor) ได้เล็กน้อยในบางราย • <b>ข้อห้ามสำคัญ:</b> หลีกเลี่ยง Typical Antipsychotics (Haloperidol) และ Risperidone รวมถึง Metoclopramide/Flunarizine เพราะทำให้เกิด Severe Parkinsonism / NMS</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Disclaimer -->
+  <footer class="bg-slate-900 text-slate-400 text-[11px] py-4 px-4 mt-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p><b class="text-slate-200">DementiaPharm Pro</b> — เครื่องมืออ้างอิงทางคลินิกและแบบประเมิน Real-time สำหรับบุคลากรทางการแพทย์ (Thai Dementia CPG, EAN/EFNS, AAN, FDA Labels &amp; Anti-Amyloid AUR)</p>
+      <p class="text-slate-500">รองรับ iPhone / Android / iPad / PC และติดตั้งเป็น PWA App ได้บน Edge, Chrome, Safari</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== TOAST HELPER ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('app-toast');
+      const txt = document.getElementById('app-toast-text');
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ==================== PWA INSTALL SYSTEM (EDGE / CHROME / SAFARI) ====================
+    let deferredInstallPrompt = null;
+    const installModal = document.getElementById('install-modal');
+    const openInstallBtn = document.getElementById('open-install-modal');
+    const closeInstallBtn = document.getElementById('close-install-modal');
+    const closeInstallFooterBtn = document.getElementById('close-install-modal-footer');
+    const nativeInstallBox = document.getElementById('native-install-box');
+    const triggerNativeInstallBtn = document.getElementById('trigger-native-install');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      nativeInstallBox.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      nativeInstallBox.classList.add('hidden');
+      installModal.classList.add('hidden');
+      showToast('ติดตั้ง DementiaPharm Pro เป็นแอปเรียบร้อยแล้ว!');
+    });
+
+    openInstallBtn.addEventListener('click', () => {
+      installModal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    });
+    closeInstallBtn.addEventListener('click', () => installModal.classList.add('hidden'));
+    closeInstallFooterBtn.addEventListener('click', () => installModal.classList.add('hidden'));
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) installModal.classList.add('hidden');
+    });
+
+    triggerNativeInstallBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        showToast('กำลังติดตั้งแอปลงในอุปกรณ์ของคุณ...');
+      }
+      deferredInstallPrompt = null;
+      nativeInstallBox.classList.add('hidden');
+    });
+
+    // Register Service Worker if hosted over HTTPS / localhost (PWA bundle)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // ==================== REAL-TIME ASSESSMENT DEFINITIONS ====================
+    const REALTIME_TESTS = {
+      moca: {
+        name: 'Thai-MoCA (Montreal Cognitive Assessment)',
+        domains: [
+          {
+            title: '1. Visuospatial / Executive', color: 'blue', max: 5,
+            items: [
+              { id: 'm_trail', label: 'ลากเส้นสลับ 1-ก-2-ข-3-ค-4-ง-5-จ', max: 1 },
+              { id: 'm_cube', label: 'วาดรูปลูกบาศก์ 3 มิติถูกต้องครบเส้น', max: 1 },
+              { id: 'm_clk_c', label: 'วาดนาฬิกา: ขอบวงกลม (Contour)', max: 1 },
+              { id: 'm_clk_n', label: 'วาดนาฬิกา: ตัวเลขครบถูกตำแหน่ง (Numbers)', max: 1 },
+              { id: 'm_clk_h', label: 'วาดนาฬิกา: เข็มบอกเวลา 11:10 น. (Hands)', max: 1 }
+            ]
+          },
+          {
+            title: '2. การเรียกชื่อสัตว์ (Naming)', color: 'indigo', max: 3,
+            items: [
+              { id: 'm_n1', label: 'สิงโต (Lion)', max: 1 },
+              { id: 'm_n2', label: 'แรด (Rhinoceros)', max: 1 },
+              { id: 'm_n3', label: 'อูฐ (Camel)', max: 1 }
+            ]
+          },
+          {
+            title: '3. ความตั้งใจ (Attention)', color: 'teal', max: 6,
+            items: [
+              { id: 'm_dig_f', label: 'ทวนเลขเดินหน้า (2-1-8-5-4)', max: 1 },
+              { id: 'm_dig_b', label: 'ทวนเลขย้อนหลัง (7-4-2)', max: 1 },
+              { id: 'm_vig', label: 'เคาะโต๊ะเมื่อได้ยินเลข 1 (ผิด ≤1 ครั้ง)', max: 1 },
+              { id: 'm_sub7', label: 'ลบทีละ 7 จาก 100 (93, 86, 79, 72, 65)', max: 3, hint: 'ถูก 1=1, 2-3=2, 4-5=3 คะแนน' }
+            ]
+          },
+          {
+            title: '4. ภาษา (Language)', color: 'purple', max: 3,
+            items: [
+              { id: 'm_rep1', label: 'พูดทวนประโยคที่ 1 (ฉันรู้ว่ามีเพียงจอม...) ถูกต้อง', max: 1 },
+              { id: 'm_rep2', label: 'พูดทวนประโยคที่ 2 (แมวมักจะซ่อนตัว...) ถูกต้อง', max: 1 },
+              { id: 'm_flu', label: 'บอกคำขึ้นต้นด้วย "ก" ≥ 11 คำใน 60 วินาที', max: 1 }
+            ]
+          },
+          {
+            title: '5. ความคิดเชิงนามธรรม (Abstraction)', color: 'amber', max: 2,
+            items: [
+              { id: 'm_abs1', label: 'ความเหมือน: รถไฟ – จักรยาน (ยานพาหนะ)', max: 1 },
+              { id: 'm_abs2', label: 'ความเหมือน: นาฬิกา – ไม้บรรทัด (เครื่องมือวัด)', max: 1 }
+            ]
+          },
+          {
+            title: '6. ความจำระยะสั้น (Delayed Recall — 5 คำ)', color: 'rose', max: 5,
+            items: [
+              { id: 'm_rec', label: 'ทวน 5 คำได้เองโดยไม่ต้องใบ้ (หน้า, ผ้าไหม, วัด, มะลิ, สีแดง)', max: 5, hint: 'ให้ 1 คะแนนต่อคำที่นึกได้เอง (ไม่นับคำที่ใบ้)' }
+            ],
+            hasCueTracker: true
+          },
+          {
+            title: '7. การรับรู้สภาวะรอบตัว (Orientation)', color: 'emerald', max: 6,
+            items: [
+              { id: 'm_ori', label: 'วันที่, เดือน, ปี, วันในสัปดาห์, สถานที่, จังหวัด (ข้อละ 1)', max: 6 }
+            ]
+          }
+        ]
+      },
+      mmse: {
+        name: 'MMSE-Thai 2002',
+        domains: [
+          {
+            title: '1. Orientation for Time (การรับรู้เวลา)', color: 'blue', max: 5,
+            items: [
+              { id: 'mm_time', label: 'วัน, วันที่, เดือน, ปี พ.ศ., ฤดู (ข้อละ 1)', max: 5 }
+            ]
+          },
+          {
+            title: '2. Orientation for Place (การรับรู้สถานที่)', color: 'indigo', max: 5,
+            items: [
+              { id: 'mm_place', label: 'สถานที่, ชั้น/แผนก, อำเภอ/เขต, จังหวัด, ภาค (ข้อละ 1)', max: 5 }
+            ]
+          },
+          {
+            title: '3. Registration (การบันทึกความจำ 3 คำ)', color: 'teal', max: 3,
+            items: [
+              { id: 'mm_reg', label: 'พูดตาม 3 คำ (ดอกไม้, แม่น้ำ, รถไฟ)', max: 3 }
+            ]
+          },
+          {
+            title: '4. Attention / Calculation (คิดเลข/สะกดคำถอยหลัง)', color: 'amber', max: 5, omitIfIlliterate: true,
+            items: [
+              { id: 'mm_calc', label: '100 ลบ 7 ห้าครั้ง (93, 86, 79, 72, 65) หรือสะกด "มะนาว" ถอยหลัง', max: 5, omitIfIlliterate: true }
+            ]
+          },
+          {
+            title: '5. Recall (การทวนความจำ 3 คำเดิม)', color: 'rose', max: 3,
+            items: [
+              { id: 'mm_rec', label: 'ทวน 3 คำที่ให้จำไว้ก่อนหน้า', max: 3 }
+            ]
+          },
+          {
+            title: '6–11. Language & Visuoconstruction (ภาษาและการวาดภาพ)', color: 'purple', max: 9,
+            items: [
+              { id: 'mm_name', label: 'ข้อ 6: เรียกชื่อสิ่งของ 2 อย่าง (ดินสอ/ปากกา, นาฬิกา)', max: 2 },
+              { id: 'mm_rep', label: 'ข้อ 7: พูดตามประโยค ("ใครใคร่ขายไก่ไข่")', max: 1 },
+              { id: 'mm_cmd', label: 'ข้อ 8: ทำตามคำสั่ง 3 ขั้นตอน (รับมือขวา, พับครึ่ง, วางลง)', max: 3 },
+              { id: 'mm_read', label: 'ข้อ 9: อ่านและทำตามคำสั่ง ("หลับตา")', max: 1, omitIfIlliterate: true },
+              { id: 'mm_write', label: 'ข้อ 10: เขียนประโยคที่มีความหมาย 1 ประโยค', max: 1, omitIfIlliterate: true },
+              { id: 'mm_draw', label: 'ข้อ 11: วาดภาพห้าเหลี่ยม 2 รูปซ้อนกัน', max: 1 }
+            ]
+          }
+        ]
+      },
+      tmse: {
+        name: 'TMSE (Thai Mental State Examination)',
+        domains: [
+          {
+            title: '1. Orientation (การรับรู้เวลา/สถานที่/บุคคล)', color: 'blue', max: 6,
+            items: [
+              { id: 't_ori', label: 'วัน, วันที่, เดือน, ช่วงเวลา, สถานที่, อาชีพผู้ถาม (ข้อละ 1)', max: 6 }
+            ]
+          },
+          {
+            title: '2. Registration (การบันทึกความจำ)', color: 'teal', max: 3,
+            items: [
+              { id: 't_reg', label: 'พูดตาม 3 คำ (ต้นไม้, รถยนต์, มือ)', max: 3 }
+            ]
+          },
+          {
+            title: '3. Attention (ความตั้งใจ)', color: 'indigo', max: 5,
+            items: [
+              { id: 't_att', label: 'บอกวันในสัปดาห์ย้อนหลัง 5 วัน', max: 5 }
+            ]
+          },
+          {
+            title: '4. Calculation (การคำนวณ)', color: 'amber', max: 3,
+            items: [
+              { id: 't_calc', label: '100 ลบ 7 สามครั้ง (93, 86, 79)', max: 3 }
+            ]
+          },
+          {
+            title: '5. Language (ภาษาและการวาดภาพ)', color: 'purple', max: 10,
+            items: [
+              { id: 't_lang_n', label: 'เรียกชื่อสิ่งของ 2 อย่าง (นาฬิกา, เสื้อ)', max: 2 },
+              { id: 't_lang_r', label: 'พูดตามประโยค ("ยายพาหลานไปซื้อขนมที่ตลาด")', max: 1 },
+              { id: 't_lang_c', label: 'ทำตามคำสั่ง 3 ขั้นตอน (หยิบกระดาษ, พับครึ่ง, ส่งคืน)', max: 3 },
+              { id: 't_lang_rd', label: 'อ่านและทำตาม ("หลับตา")', max: 1 },
+              { id: 't_lang_dr', label: 'วาดภาพวงกลม/สามเหลี่ยมตามแบบ', max: 2 },
+              { id: 't_lang_ab', label: 'บอกความเหมือน: กล้วยกับส้ม (ผลไม้)', max: 1 }
+            ]
+          },
+          {
+            title: '6. Recall (การทวนความจำ)', color: 'rose', max: 3,
+            items: [
+              { id: 't_rec', label: 'ทวน 3 คำเดิม (ต้นไม้, รถยนต์, มือ)', max: 3 }
+            ]
+          }
+        ]
+      }
+    };
+
+    const ADL_ITEMS = [
+      { id: 'adl_fin', label: 'จัดการเงิน / ธนาคาร / จ่ายบิลไม่ได้' },
+      { id: 'adl_med', label: 'จัดยาและกินยาเองผิดพลาดบ่อย' },
+      { id: 'adl_trv', label: 'เดินทาง / ขับรถ / หลงทางคนเดียว' },
+      { id: 'adl_shp', label: 'ซื้อของ / ใช้โทรศัพท์ไม่คล่องเหมือนเดิม' },
+      { id: 'adl_cook', label: 'ทำอาหาร / ทำงานบ้านไม่ได้ (ลืมปิดแก๊ส)' },
+      { id: 'adl_badl', label: 'กิจวัตรพื้นฐาน (อาบน้ำ แต่งตัว เข้าห้องน้ำ)' }
+    ];
+
+    // In-memory state for real-time scoring
+    const rtScores = {};
+    let mocaCueState = 'none'; // 'none' | 'helped' | 'failed'
+    const adlImpaired = new Set();
+
+    // ==================== DATA DEFINITIONS (TABS 3-6) ====================
+    const COR_DATA = [
+      { drug: 'Donepezil, Rivastigmine, Galantamine (ChEIs)', ind: 'Mild to Moderate Alzheimer\'s Disease', cor: 'I', corLabel: 'Class I', loe: 'Level A', note: 'ลดการเสื่อมของ Cognition, Global function และ ADL อย่างมีนัยสำคัญ' },
+      { drug: 'Donepezil (10–23 mg) / Rivastigmine Patch (13.3 mg)', ind: 'Severe Alzheimer\'s Disease', cor: 'I', corLabel: 'Class I', loe: 'Level A', note: 'คงประสิทธิภาพในระยะรุนแรง ควรใช้ต่อเนื่องหากผู้ป่วยทนยาได้' },
+      { drug: 'Memantine (NMDA Antagonist)', ind: 'Moderate to Severe Alzheimer\'s Disease', cor: 'I', corLabel: 'Class I', loe: 'Level A', note: 'ใช้เป็นยาเดี่ยวเมื่อมีข้อห้ามต่อ ChEI หรือใช้ร่วมกับ ChEI' },
+      { drug: 'Rivastigmine / Donepezil', ind: 'DLB & Parkinson\'s Disease Dementia (PDD)', cor: 'I', corLabel: 'Class I', loe: 'Level A/B', note: 'Rivastigmine มี FDA indication ใน PDD; ช่วยทั้งความจำและภาพหลอน' },
+      { drug: 'Non-Pharmacologic (Exercise, FINGER, Vascular Control)', ind: 'MCI & ทุก Subtype ของ Dementia', cor: 'I', corLabel: 'Class I', loe: 'Level A/B', note: 'หัวใจหลักในการป้องกัน MCI เปลี่ยนเป็น Dementia และลด BPSD (DICE)' },
+      { drug: 'Combination Therapy (ChEI + Memantine)', ind: 'Moderate to Severe AD', cor: 'II', corLabel: 'Class IIa', loe: 'Level A/B', note: 'ได้ประโยชน์เสริมด้าน Cognition, ADL และลด Agitation เหนือกว่า ChEI เดี่ยว' },
+      { drug: 'Anti-Amyloid mAbs (Lecanemab / Donanemab)', ind: 'Biomarker-Confirmed Amyloid+ MCI / Mild AD', cor: 'II', corLabel: 'Class IIa', loe: 'Level A', note: 'ชะลอการเสื่อมทางคลินิก ~27–35% ต้องตรวจ APOE ε4 และทำ Serial MRI เฝ้าระวัง ARIA' },
+      { drug: 'ChEIs หรือ Memantine', ind: 'Vascular Dementia (VaD) / Mixed Dementia', cor: 'II', corLabel: 'Class IIb', loe: 'Level B', note: 'ประโยชน์จำกัดใน Pure VaD แต่คุ้มค่ามากใน Mixed AD+VaD; เน้นคุมหลอดเลือดเป็นหลัก' },
+      { drug: 'Atypical Antipsychotics (Risperidone, Quetiapine, Brexpiprazole)', ind: 'Severe Refractory BPSD / Agitation ที่มีอันตราย', cor: 'II', corLabel: 'Class IIb', loe: 'Level A/B', note: 'ใช้ขนาดต่ำที่สุด ระยะสั้นที่สุด + แจ้ง Black Box Warning (เพิ่ม Mortality/Stroke)' },
+      { drug: 'ChEIs หรือ Memantine', ind: 'Undifferentiated MCI (ไม่ยืนยัน AD)', cor: 'III', corLabel: 'Class III', loe: 'Level A', note: 'ไม่แนะนำให้ใช้เป็นประจำ ไม่ลดอัตราการเปลี่ยนเป็น Dementia และเสี่ยงผลข้างเคียง' },
+      { drug: 'ChEIs หรือ Memantine', ind: 'Frontotemporal Dementia (FTD)', cor: 'III', corLabel: 'Class III', loe: 'Level B', note: 'ไม่ได้ผล และ ChEIs อาจทำให้อาการกระสับกระส่าย/พฤติกรรมก้าวร้าวแย่ลง' },
+      { drug: 'Typical Antipsychotics (Haloperidol) & Risperidone', ind: 'ผู้ป่วย DLB / PDD', cor: 'III', corLabel: 'Class III (Harm)', loe: 'Level B', note: 'ห้ามใช้! เสี่ยง Severe Antipsychotic Sensitivity, Akinetic crisis และ NMS ถึงแก่ชีวิต' }
+    ];
+
+    const SUBTYPES = {
+      ad: {
+        title: "Alzheimer's Disease (AD)",
+        badge: "พบบ่อยที่สุด 60–70%",
+        firstLine: [
+          "Mild–Moderate: ChEI ตัวใดตัวหนึ่ง (Donepezil, Rivastigmine PO/Patch, Galantamine) [Class I, Level A]",
+          "Moderate–Severe: Memantine 20 mg/d (IR) หรือ 28 mg/d (XR) ร่วมกับ ChEI [Class I–IIa]",
+          "Amyloid+ MCI / Mild AD (Selected cases): Lecanemab หรือ Donanemab [Class IIa]"
+        ],
+        secondLine: [
+          "BPSD (Depression/Anxiety/Agitation): SSRI (Sertraline, Citalopram ≤20 mg/d), Trazodone",
+          "Severe AD Agitation: Brexpiprazole (FDA-approved) หรือ Risperidone ระยะสั้น"
+        ],
+        avoid: [
+          "ยาที่มีฤทธิ์ Anticholinergic สูง (ACB 3: CPM, Amitriptyline, Oxybutynin, Trihexyphenidyl)",
+          "Benzodiazepines ระยะยาว (เสี่ยงหกล้มและ Delirium)"
+        ],
+        pearl: "หากผู้ป่วยกิน Donepezil 10 mg แล้วมีอาการแย่ลงเข้าสู่ระยะปานกลาง (MMSE <20) การเพิ่ม Memantine จะช่วยชะลอการเสื่อมของ ADL และลดอาการกระสับกระส่ายได้ดีกว่าการหยุด ChEI"
+      },
+      vad: {
+        title: "Vascular Dementia (VaD)",
+        badge: "พบบ่อยอันดับ 2 (~15–20%)",
+        firstLine: [
+          "Secondary Stroke Prevention (หัวใจหลัก — Class I): คุม BP, Statin, DM, เลิกบุหรี่, Antiplatelet/Anticoagulant ตามข้อบ่งชี้",
+          "Rehabilitation: กายภาพบำบัด, ฝึก Executive function และกิจกรรมบำบัด"
+        ],
+        secondLine: [
+          "Donepezil, Galantamine หรือ Memantine [Class IIb, Level B] — พิจารณาเฉพาะรายที่มีอาการชัดหรือสงสัย Mixed AD+VaD"
+        ],
+        avoid: [
+          "การลดความดันโลหิตลงเร็ว/ต่ำเกินไปในผู้สูงอายุ (เสี่ยง Watershed hypoperfusion และหกล้ม)",
+          "Antipsychotics (เพิ่มความเสี่ยง Recurrent Stroke สูงในกลุ่มนี้!)"
+        ],
+        pearl: "ผู้ป่วย VaD มักเด่นด้าน Executive dysfunction, เดินช้า/หกล้ม และความจำแบบ Retrieval deficit (ใบ้แล้วนึกออก) การควบคุมความดันโลหิต (SBP ~120–130 mmHg หากทนได้) สำคัญกว่ายารักษาสมองเสื่อม"
+      },
+      dlb: {
+        title: "Dementia with Lewy Bodies (DLB) & PDD",
+        badge: "Fluctuation + Visual Hallucination + Parkinsonism + RBD",
+        firstLine: [
+          "Rivastigmine (Oral หรือ Patch) หรือ Donepezil [Class I, Level A/B] — ได้ผลดีมากทั้งความจำ สมาธิ และลดภาพหลอน!",
+          "REM Sleep Behavior Disorder (RBD): Melatonin 3–12 mg HS (ปลอดภัยกว่า Clonazepam)"
+        ],
+        secondLine: [
+          "Severe Distressing Psychosis (หลัง ChEI ไม่พอ): Quetiapine 12.5–25 mg HS (ค่อยๆ ปรับ) หรือ Clozapine (ต้องตรวจ CBC)",
+          "Parkinsonism: Levodopa/Carbidopa ขนาดต่ำสุดที่จำเป็น (ระวังกระตุ้นภาพหลอน)",
+          "Memantine: อาจช่วย Global function ในบางราย [Class IIb]"
+        ],
+        avoid: [
+          "ห้ามใช้เด็ดขาด (CRITICAL): Typical Antipsychotics (Haloperidol, Chlorpromazine) และ Risperidone/Olanzapine — เสี่ยง Severe Sensitivity / NMS เสียชีวิตได้!",
+          "ห้ามใช้ Anticholinergics (Trihexyphenidyl) แก้สั่น และหลีกเลี่ยง Metoclopramide"
+        ],
+        pearl: "ผู้ป่วย DLB มีภาวะขาด Acetylcholine รุนแรงกว่า AD ทำให้ตอบสนองต่อ ChEIs (โดยเฉพาะ Rivastigmine/Donepezil) ดีมาก ควรเริ่ม ChEI ก่อนคิดถึง Antipsychotic เสมอ!"
+      },
+      ftd: {
+        title: "Frontotemporal Dementia (FTD)",
+        badge: "Behavioral Variant (bvFTD) / Primary Progressive Aphasia",
+        firstLine: [
+          "Non-Pharmacological Management & Caregiver Support (หัวใจหลัก): ปรับสิ่งแวดล้อม, Speech therapy (PPA), จัดตารางกิจวัตร",
+          "Behavioral Symptoms (Disinhibition, Compulsion, Hyperorality): SSRIs (Sertraline, Citalopram, Fluvoxamine) หรือ Trazodone [Class IIa/IIb]"
+        ],
+        secondLine: [
+          "Severe Aggression ที่เป็นอันตราย: Quetiapine ขนาดต่ำ (เฝ้าระวัง Parkinsonism เพราะ FTD มีความไวต่อ D2 blocker)"
+        ],
+        avoid: [
+          "ห้ามใช้ ChEIs (Donepezil, Rivastigmine, Galantamine) [Class III] — ไม่มีภาวะขาด Cholinergic และมักทำให้อาการก้าวร้าว/กระสับกระส่ายแย่ลง!",
+          "ไม่แนะนำ Memantine [Class III] — การศึกษา RCT ไม่พบประโยชน์"
+        ],
+        pearl: "หากผู้ป่วยอายุน้อย (<65 ปี) มาด้วยบุคลิกภาพเปลี่ยน ขาดความยับยั้งชั่งใจ แต่ความจำยังค่อนข้างดี ต้องนึกถึง bvFTD และหลีกเลี่ยงการสั่ง ChEIs โดยอัตโนมัติ"
+      },
+      mixed: {
+        title: "Mixed Dementia (AD + VaD)",
+        badge: "พบบ่อยมากในผู้สูงอายุ >75 ปี",
+        firstLine: [
+          "รักษาแบบ AD: ChEI (Donepezil, Rivastigmine, Galantamine) ± Memantine [Class I]",
+          "ร่วมกับรักษาแบบ VaD: คุม Vascular Risk Factors เข้มงวด (BP, Lipid, DM, Antiplatelet ตามข้อบ่งชี้)"
+        ],
+        secondLine: [
+          "Rivastigmine Patch หากมีปัญหา GI หรือกินยาหลายตัว (Polypharmacy)"
+        ],
+        avoid: [
+          "Anti-Amyloid mAbs (Lecanemab/Donanemab) หากมี Severe WMH / Microbleeds >4 จุด หรือต้องใช้ Anticoagulants",
+          "Anticholinergics และ NSAIDs ระยะยาว"
+        ],
+        pearl: "ผู้ป่วยสูงอายุส่วนใหญ่ใน OPD เป็น Mixed Dementia (MRI พบทั้ง MTA ≥2 และ Fazekas 2–3) จึงควรให้การรักษาควบคู่ทั้ง ChEI/Memantine และการป้องกันโรคหลอดเลือดสมอง"
+      }
+    };
+
+    const EMERGENCIES = [
+      {
+        cat: 'neuro', severity: 'CRITICAL', color: 'rose', icon: 'zap',
+        title: '1. Acute Delirium / Delirium Superimposed on Dementia (DSD)',
+        triggers: 'สับสนเฉียบพลันในไม่กี่ชั่วโมง–วัน สมาธิแกว่ง (Fluctuating attention) ประสาทหลอน',
+        steps: [
+          'คัดกรองด้วย <b>CAM Criteria</b> และรีบหาสาเหตุ <b>PINCH ME</b>: Pain, Infection (UTI/Pneumonia), Nutrition, Constipation/Urinary retention, Hydration/Electrolytes, Medications (Anticholinergics/Opioids/BZD), Environment',
+          'Non-pharmacologic ก่อนเสมอ: แสงสว่างเหมาะสม มีญาติเฝ้า ใส่แว่น/เครื่องช่วยฟัง',
+          'หากคลุ้มคลั่งเสี่ยงอันตราย: <b>Haloperidol 0.25–0.5 mg IV/IM/PO</b> (ตรวจ QTc ก่อน) — <b class="text-rose-700">ยกเว้นใน DLB/PDD ห้ามใช้เด็ดขาด ให้ใช้ Quetiapine 12.5–25 mg แทน!</b>'
+        ]
+      },
+      {
+        cat: 'drug', severity: 'CRITICAL', color: 'rose', icon: 'skull',
+        title: '2. Severe Antipsychotic Sensitivity / NMS ใน DLB & PDD',
+        triggers: 'ได้รับ Haloperidol / Risperidone / Metoclopramide → แข็งเกร็งทั่วตัว (Lead-pipe rigidity), ไข้สูง, ซึม, CK สูง, Autonomic instability',
+        steps: [
+          '<b>หยุดยาต้านโดปามีน (D2 blocker) ทันที!</b>',
+          'Aggressive supportive care: ลดไข้, สารน้ำ IV ป้องกัน Rhabdomyolysis/AKI, เฝ้าระวัง Airway',
+          'รายรุนแรง: พิจารณา <b>Dantrolene</b> หรือ <b>Bromocriptine</b> (ปรึกษาอายุรแพทย์ประสาทวิทยา/ICU) และบันทึกประวัติแพ้ยาห้ามใช้ซ้ำตลอดชีวิต'
+        ]
+      },
+      {
+        cat: 'drug', severity: 'URGENT', color: 'purple', icon: 'scan',
+        title: '3. ARIA-E / ARIA-H Emergency (ผู้ป่วยที่ได้ Lecanemab / Donanemab)',
+        triggers: 'ปวดศีรษะใหม่ สับสน ตามัว เวียนศีรษะ ชัก หรือแขนขาอ่อนแรง (Stroke mimic)',
+        steps: [
+          '<b>ส่ง Urgent MRI Brain (FLAIR + SWI/T2*) ทันที</b> — CT Brain แยก ARIA-E ไม่ได้!',
+          '<b class="text-rose-700">ห้ามให้ยาละลายลิ่มเลือด (IV tPA / TNK)</b> หากยังไม่แยก ARIA-E/H ออกจาก Acute Ischemic Stroke เพราะเสี่ยงเลือดออกในสมองถึงแก่ชีวิต',
+          'หยุดยา mAb ทันที; หาก ARIA-E รุนแรง/มีอาการมาก → พิจารณา <b>IV Methylprednisolone 1 g/วัน × 3–5 วัน</b> และยากันชักหากมีชัก'
+        ]
+      },
+      {
+        cat: 'neuro', severity: 'URGENT', color: 'amber', icon: 'flame',
+        title: '4. Severe Agitation / Physical Aggression (BPSD กำเริบรุนแรง)',
+        triggers: 'โวยวาย ทำร้ายผู้ดูแล หลงผิดรุนแรง เสี่ยงอันตรายต่อตนเอง/ผู้อื่น',
+        steps: [
+          'ประเมินความปลอดภัยและ Verbal de-escalation + ตรวจหา Pain, ปัสสาวะคั่ง (Bladder scan), ท้องผูก',
+          'Pharmacologic rescue ระยะสั้น: AD/VaD ใช้ <b>Risperidone 0.25–0.5 mg</b> หรือ <b>Quetiapine 12.5–25 mg</b> หรือ <b>Olanzapine 2.5 mg</b>; DLB/PDD ใช้ <b>Quetiapine</b> เท่านั้น',
+          'เช็ค ECG (QTc &lt;500 ms) และประเมินลด/หยุดยาภายใน 2–4 สัปดาห์เมื่ออาการสงบ'
+        ]
+      },
+      {
+        cat: 'med', severity: 'URGENT', color: 'orange', icon: 'alert-triangle',
+        title: '5. Falls, Head Trauma & Chronic Subdural Hematoma (cSDH)',
+        triggers: 'หกล้มศีรษะกระแทก หรือความจำทรุดลงเร็ว/เดินเซ/อ่อนแรงครึ่งซีกภายใน 1–4 สัปดาห์',
+        steps: [
+          'ส่ง <b>Non-contrast CT Brain ทันที</b> โดยเฉพาะรายที่ใช้ Antiplatelet/Anticoagulant หรือสมองฝ่อมาก (Bridging veins ตึง ฉีกง่าย)',
+          'ทบทวนและหยุดยาที่เพิ่มความเสี่ยงหกล้ม: Benzodiazepines, Antipsychotics, ยาลดความดันที่ทำให้เกิด Orthostatic hypotension, และ ChEI หากมี Syncope/Bradycardia'
+        ]
+      },
+      {
+        cat: 'med', severity: 'HIGH', color: 'blue', icon: 'thermometer',
+        title: '6. Aspiration Pneumonia, UTI/Sepsis & Dehydration',
+        triggers: 'สำลัก ไอหลังดื่มน้ำ ไข้ หายใจเร็ว ซึมลงเฉียบพลัน หรือพฤติกรรมเปลี่ยน',
+        steps: [
+          'ผู้ป่วยสมองเสื่อมมักไม่มีไข้สูงหรืออาการปัสสาวะแสบขัดชัดเจน แต่แสดงออกด้วย <b>ซึมลงหรือสับสน (Hypoactive/Hyperactive Delirium)</b>',
+          'รักษาการติดเชื้อและให้สารน้ำอย่างเหมาะสม • <b>หลีกเลี่ยง Fluoroquinolones</b> (เช่น Ciprofloxacin/Levofloxacin) หากมีทางเลือกอื่น เพราะกระตุ้น Delirium และยืด QTc',
+          'ประเมินการกลืน (Swallow evaluation) ปรับความข้นหนืดอาหาร และวางแผน Advance Care Planning ในระยะท้าย'
+        ]
+      }
+    ];
+
+    const OPD_CASES = [
+      {
+        title: "Case 1: ชายอายุ 74 ปี — Newly Diagnosed Mild AD + Bradycardia",
+        vignette: "ผู้ป่วยมาด้วยหลงลืมเรื่องเพิ่งเกิด 1 ปี (Thai-MoCA = 20/30, IADL บกพร่องด้านการเงิน) MRI พบ MTA score 2 สองข้าง Lab ปกติ ประวัติเดิมเป็น HTN กิน Metoprolol 50 mg OD • ตรวจร่างกาย: BP 128/76 mmHg, <b>HR 50 bpm</b>, ECG พบ <b>Sinus bradycardia + 1st-degree AV block (PR 220 ms)</b>",
+        question: "แนวทางการเลือกยาและการจัดการที่เหมาะสมที่สุดใน OPD Visit นี้คือข้อใด?",
+        options: [
+          { id: 'a', text: 'เริ่ม Donepezil 10 mg OD ทันที เพื่อชะลอสมองเสื่อมให้เร็วที่สุด', correct: false },
+          { id: 'b', text: 'ทบทวน/ปรับลด Beta-blocker ร่วมกับประเมินหัวใจก่อน; หาก HR ยังช้ามากให้หลีกเลี่ยง ChEI (หรือใช้ Memantine / เฝ้าระวัง ECG ใกล้ชิด)', correct: true },
+          { id: 'c', text: 'เริ่ม Galantamine 16 mg OD เพราะไม่มีผลต่ออัตราการเต้นของหัวใจ', correct: false }
+        ],
+        rationale: "<b>ถูกต้อง!</b> ยากลุ่ม ChEIs ทุกตัว (Donepezil, Rivastigmine, Galantamine) เพิ่ม Vagal tone และเกิด DDI เสริมฤทธิ์หัวใจเต้นช้ากับ Beta-blockers ทำให้เสี่ยง Severe bradycardia, Complete heart block และ Syncope • ควรปรึกษา/ปรับลด Metoprolol (เปลี่ยนเป็นยาลดความดันกลุ่มอื่นถ้าไม่มีข้อบ่งชี้จำเพาะ) และเช็ค ECG ซ้ำก่อนพิจารณา ChEI ขนาดต่ำสุด หรือใช้ Memantine หากมีข้อห้ามต่อ ChEI"
+      },
+      {
+        title: "Case 2: หญิงอายุ 79 ปี — Moderate AD + ฝันร้าย คลื่นไส้ น้ำหนักลด",
+        vignette: "ผู้ป่วย AD ระยะปานกลาง (MMSE-Thai = 15/30) กิน <b>Donepezil 10 mg ก่อนนอน</b> มา 6 เดือน ญาติแจ้งว่าช่วง 2 เดือนนี้นอนไม่หลับ ฝันร้ายบ่อย เบื่ออาหาร คลื่นไส้ น้ำหนักลดจาก 51 เหลือ <b>45 kg</b> และเริ่มมีอาการหงุดหงิดหลงลืมมากขึ้น",
+        question: "การปรับแผนการรักษาที่เหมาะสมที่สุดคือข้อใด?",
+        options: [
+          { id: 'a', text: 'เพิ่ม Donepezil เป็น 23 mg ก่อนนอน เพื่อคุมอาการสมองเสื่อมที่แย่ลง', correct: false },
+          { id: 'b', text: 'ย้าย Donepezil มากินตอนเช้า (หรือเปลี่ยนเป็น Rivastigmine Patch 4.6 mg/24h โดยระวังในน้ำหนัก <50 kg) + เพิ่ม Memantine 5 mg OD ค่อยๆ ปรับเป็น 20 mg/วัน', correct: true },
+          { id: 'c', text: 'หยุดยารักษาสมองเสื่อมทั้งหมดและให้ Amitriptyline 25 mg ก่อนนอนช่วยให้นอนหลับ', correct: false }
+        ],
+        rationale: "<b>ถูกต้อง!</b> 1) ฝันร้าย/นอนไม่หลับจาก Donepezil แก้ได้โดยย้ายมากินตอนเช้า หรือหากมี GI AEs/น้ำหนักลดเด่น ให้เปลี่ยนเป็น <b>Rivastigmine Patch 4.6 mg/24h</b> (GI AEs ต่ำกว่ามาก แต่ต้องระวังการปรับขึ้นในผู้ป่วยน้ำหนัก <50 kg) 2) เข้าสู่ระยะ Moderate AD แล้ว ควรเพิ่ม <b>Memantine</b> (Class I–IIa) และ 3) ห้ามให้ Amitriptyline (ACB score 3) ในผู้ป่วยสมองเสื่อม!"
+      },
+      {
+        title: "Case 3: ชายอายุ 72 ปี — DLB + ภาพหลอนเห็นคนในบ้าน",
+        vignette: "ผู้ป่วยมีอาการความจำและสมาธิแกว่ง (Fluctuation) เดินซอยเท้าแข็งเกร็งเล็กน้อย นอนละเมอเตะต่อย (RBD) และช่วง 2 สัปดาห์นี้เห็นภาพหลอนเป็นเด็ก/คนแปลกหน้าเดินในบ้านชัดเจนจนหวาดกลัว (Visual hallucinations) ยังไม่เคยได้ยารักษาสมองเสื่อม",
+        question: "ยาใดควรเลือกเป็นอันดับแรก (First-line) และยาใดห้ามใช้เด็ดขาด?",
+        options: [
+          { id: 'a', text: 'เริ่ม Haloperidol 1 mg HS เพื่อหยุดภาพหลอนให้เร็วที่สุด', correct: false },
+          { id: 'b', text: 'เริ่ม Risperidone 1 mg HS + Trihexyphenidyl 2 mg BID แก้ตัวแข็ง', correct: false },
+          { id: 'c', text: 'เริ่ม Rivastigmine (หรือ Donepezil) เป็น First-line [Class I]; หากภาพหลอนรุนแรงมากจึงเสริม Quetiapine 12.5–25 mg HS และห้ามใช้ Haloperidol/Risperidone เด็ดขาด', correct: true }
+        ],
+        rationale: "<b>ถูกต้อง!</b> ในผู้ป่วย DLB/PDD ยา <b>Rivastigmine หรือ Donepezil</b> เป็น First-line ที่ช่วยลดทั้งภาพหลอนและความเสื่อมของปริชานได้ดีมาก • ห้ามใช้ Haloperidol และ Risperidone เด็ดขาดเพราะเสี่ยง Severe Antipsychotic Sensitivity / NMS และห้ามใช้ Trihexyphenidyl (Anticholinergic) เพราะทำให้ภาพหลอนและสมองเสื่อมแย่ลง"
+      },
+      {
+        title: "Case 4: หญิงอายุ 81 ปี — Mixed AD+VaD + CKD Stage 4",
+        vignette: "ผู้ป่วย Mixed Dementia ระยะปานกลาง (MMSE = 14/30) มีโรคประจำตัว HTN, DM, <b>CKD Stage 4 (CrCl = 22 mL/min)</b> การทำงานของตับปกติ แพทย์ต้องการให้ Combination therapy (ChEI + Memantine)",
+        question: "สูตรยาและขนาดยาสูงสุดที่ปลอดภัยต่อไตของผู้ป่วยรายนี้คือข้อใด?",
+        options: [
+          { id: 'a', text: 'Donepezil 5→10 mg OD + Memantine IR ปรับสูงสุดไม่เกิน 5 mg BID (10 mg/วัน) หรือ XR 14 mg OD', correct: true },
+          { id: 'b', text: 'Galantamine 24 mg OD + Memantine IR 10 mg BID (20 mg/วัน)', correct: false },
+          { id: 'c', text: 'ห้ามใช้ยาโรคสมองเสื่อมทุกตัวใน CKD Stage 4', correct: false }
+        ],
+        rationale: "<b>ถูกต้อง!</b> 1) <b>Donepezil</b> (หรือ Rivastigmine Patch) ไม่ต้องปรับขนาดยาใน CKD จึงปลอดภัยมาก 2) <b>Memantine</b> ใน Severe CKD (CrCl 5–29 mL/min) ต้องจำกัดขนาดสูงสุดที่ <b>IR 5 mg BID (10 mg/วัน)</b> หรือ <b>XR 14 mg OD</b> เพื่อป้องกันพิษต่อระบบประสาท 3) Galantamine ต้องจำกัดไม่เกิน 16 mg/วัน ใน CrCl 10–59 และห้ามใช้เมื่อ CrCl <9 mL/min"
+      }
+    ];
+
+    const solvedCases = new Set();
+
+    // ==================== TAB SWITCHING ====================
+    const tabBtns = document.querySelectorAll('#main-tabs .tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        tabPanels.forEach(p => {
+          if (p.id === targetId) p.classList.remove('hidden');
+          else p.classList.add('hidden');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ==================== TAB 1: REAL-TIME ASSESSMENT & INTERPRETER ====================
+    const screenTool = document.getElementById('screen-tool');
+    const screenEdu = document.getElementById('screen-edu');
+    const screenScore = document.getElementById('screen-score');
+    const screenAdl = document.getElementById('screen-adl');
+    const screenMaxHint = document.getElementById('screen-max-hint');
+    const screenResult = document.getElementById('screen-result');
+    const rtFormContainer = document.getElementById('rt-form-container');
+    const rtLiveScoreBig = document.getElementById('rt-live-score-big');
+    const rtLiveToolLabel = document.getElementById('rt-live-tool-label');
+    const rtLiveEduBonus = document.getElementById('rt-live-edu-bonus');
+    const rtLivePct = document.getElementById('rt-live-pct');
+    const rtLiveBar = document.getElementById('rt-live-bar');
+    const adlChecklistEl = document.getElementById('adl-checklist');
+    const adlCountEl = document.getElementById('adl-impaired-count');
+
+    function getRealtimeSum() {
+      const tool = screenTool.value;
+      const edu = screenEdu.value;
+      const def = REALTIME_TESTS[tool];
+      let sum = 0;
+      def.domains.forEach(dom => {
+        dom.items.forEach(it => {
+          if (tool === 'mmse' && edu === 'illiterate' && it.omitIfIlliterate) return;
+          sum += (rtScores[it.id] || 0);
+        });
+      });
+      return sum;
+    }
+
+    function renderAdlChecklist() {
+      adlChecklistEl.innerHTML = ADL_ITEMS.map(item => {
+        const checked = adlImpaired.has(item.id);
+        return `
+          <button type="button" data-adl-id="${item.id}" class="adl-toggle-btn rt-item-btn text-left px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 ${checked ? 'bg-rose-100 border-rose-400 text-rose-900' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'}">
+            <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-rose-600 text-white' : 'border border-slate-300 bg-white'}">${checked ? '✓' : ''}</span>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.adl-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.adlId;
+          if (adlImpaired.has(id)) adlImpaired.delete(id);
+          else adlImpaired.add(id);
+          screenAdl.value = adlImpaired.size > 0 ? 'impaired' : 'preserved';
+          adlCountEl.textContent = adlImpaired.size > 0 ? `บกพร่อง ${adlImpaired.size} ข้อ (Impaired ADL)` : 'ปกติ (0 ข้อบกพร่อง)';
+          adlCountEl.className = adlImpaired.size > 0
+            ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800'
+            : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          renderAdlChecklist();
+          updateScreening(false);
+        });
+      });
+    }
+
+    function renderRealtimeForm() {
+      const tool = screenTool.value;
+      const edu = screenEdu.value;
+      const def = REALTIME_TESTS[tool];
+
+      const colorBorder = {
+        blue: 'border-l-blue-500', indigo: 'border-l-indigo-500', teal: 'border-l-teal-500',
+        purple: 'border-l-purple-500', amber: 'border-l-amber-500', rose: 'border-l-rose-500', emerald: 'border-l-emerald-500'
+      };
+
+      rtFormContainer.innerHTML = def.domains.map(dom => {
+        const isOmittedDomain = (tool === 'mmse' && edu === 'illiterate' && dom.omitIfIlliterate);
+        let domScore = 0;
+        let domMax = 0;
+        dom.items.forEach(it => {
+          if (tool === 'mmse' && edu === 'illiterate' && it.omitIfIlliterate) return;
+          domMax += it.max;
+          domScore += (rtScores[it.id] || 0);
+        });
+
+        const itemsHtml = dom.items.map(it => {
+          const omitted = (tool === 'mmse' && edu === 'illiterate' && it.omitIfIlliterate);
+          const val = rtScores[it.id] || 0;
+          if (omitted) {
+            return `
+              <div class="p-2.5 rounded-xl bg-slate-100 border border-dashed border-slate-300 text-xs text-slate-400 flex items-center justify-between gap-2">
+                <span>${it.label}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-500 font-bold text-[10px] shrink-0">งดประเมิน (ไม่ได้เรียน)</span>
+              </div>
+            `;
+          }
+          if (it.max === 1) {
+            return `
+              <button type="button" data-rt-id="${it.id}" data-rt-max="1" class="rt-bool-btn rt-item-btn w-full text-left p-2.5 rounded-xl border-2 text-xs font-bold flex items-center justify-between gap-2 ${val === 1 ? 'bg-emerald-50 border-emerald-500 text-emerald-950' : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300'}">
+                <span>${it.label}</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 ${val === 1 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${val} / 1</span>
+              </button>
+            `;
+          }
+          const btns = [];
+          for (let n = 0; n <= it.max; n++) {
+            btns.push(`<button type="button" data-rt-id="${it.id}" data-rt-val="${n}" class="rt-num-btn min-w-[36px] min-h-[36px] px-2 rounded-lg text-xs font-extrabold border transition-all ${val === n ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}">${n}</button>`);
+          }
+          return `
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">${it.label}</div>
+                ${it.hint ? `<div class="text-[11px] text-slate-500 mt-0.5">${it.hint}</div>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-1 shrink-0">${btns.join('')}</div>
+            </div>
+          `;
+        }).join('');
+
+        const cueHtml = dom.hasCueTracker ? `
+          <div class="mt-2 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-indigo-900">ตัวช่วยแยก Encoding vs Retrieval (ไม่นับคะแนน):</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-cue="none" class="moca-cue-btn px-2.5 py-1.5 rounded-lg font-bold border ${mocaCueState === 'none' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-700 border-slate-300'}">ไม่ใช้คำใบ้</button>
+              <button type="button" data-cue="helped" class="moca-cue-btn px-2.5 py-1.5 rounded-lg font-bold border ${mocaCueState === 'helped' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300'}">ใบ้แล้วนึกออก (Retrieval)</button>
+              <button type="button" data-cue="failed" class="moca-cue-btn px-2.5 py-1.5 rounded-lg font-bold border ${mocaCueState === 'failed' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300'}">ใบ้ก็จำไม่ได้ (Encoding/AD)</button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="rounded-xl p-3 sm:p-3.5 bg-slate-50/80 border border-slate-200 border-l-4 ${colorBorder[dom.color]} ${isOmittedDomain ? 'opacity-65' : ''}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">${dom.title}</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-800">${domScore} / ${domMax}</span>
+            </div>
+            <div class="space-y-2">${itemsHtml}</div>
+            ${cueHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.rt-bool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.rtId;
+          rtScores[id] = (rtScores[id] === 1) ? 0 : 1;
+          syncFromRealtime();
+        });
+      });
+
+      document.querySelectorAll('.rt-num-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.rtId;
+          rtScores[id] = parseInt(btn.dataset.rtVal, 10);
+          syncFromRealtime();
+        });
+      });
+
+      document.querySelectorAll('.moca-cue-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mocaCueState = btn.dataset.cue;
+          renderRealtimeForm();
+          updateScreening(false);
+        });
+      });
+    }
+
+    function syncFromRealtime() {
+      const sum = getRealtimeSum();
+      screenScore.value = sum;
+      renderRealtimeForm();
+      updateScreening(false);
+    }
+
+    function updateScreening(reRenderForm = false) {
+      const tool = screenTool.value;
+      const edu = screenEdu.value;
+      const adl = screenAdl.value;
+      const maxVal = (tool === 'mmse' && edu === 'illiterate') ? 23 : 30;
+      screenScore.max = maxVal;
+      screenMaxHint.textContent = `ช่วงคะแนน: 0 – ${maxVal}`;
+
+      if (reRenderForm) {
+        screenScore.value = getRealtimeSum();
+        renderRealtimeForm();
+      }
+
+      let raw = parseInt(screenScore.value, 10);
+      if (isNaN(raw)) raw = 0;
+      if (raw < 0) raw = 0;
+      if (raw > maxVal) raw = maxVal;
+
+      let adjusted = raw;
+      let cutoff = 25;
+      let cutoffText = '';
+      let bonusNote = 'ไม่มีคะแนนบวกเพิ่มตามการศึกษา';
+
+      if (tool === 'moca') {
+        if (edu === 'primary' || edu === 'illiterate') {
+          adjusted = Math.min(30, raw + 1);
+          cutoffText = `Thai-MoCA ปรับการศึกษา (≤6 ปี บวก +1 คะแนน) = ${adjusted}/30 | จุดตัดปกติ ≥ 25`;
+          bonusNote = `คะแนนดิบ ${raw} + 1 (การศึกษา ≤6 ปี) = ${adjusted}/30`;
+        } else {
+          cutoffText = `Thai-MoCA = ${adjusted}/30 | จุดตัดปกติ ≥ 25`;
+          bonusNote = `คะแนนดิบ ${raw}/30 (จุดตัดปกติ ≥ 25)`;
+        }
+        cutoff = 25;
+      } else if (tool === 'mmse') {
+        if (edu === 'illiterate') {
+          cutoff = 14;
+          cutoffText = `MMSE-Thai 2002 (ไม่ได้เรียนหนังสือ, เต็ม 23) = ${raw}/23 | จุดตัดผิดปกติ < 14`;
+          bonusNote = 'งดทำข้อ 4, 9, 10 (คะแนนเต็ม 23, จุดตัด < 14)';
+        } else if (edu === 'primary') {
+          cutoff = 17;
+          cutoffText = `MMSE-Thai 2002 (ประถมศึกษา, เต็ม 30) = ${raw}/30 | จุดตัดผิดปกติ < 17`;
+          bonusNote = 'ระดับประถมศึกษา (คะแนนเต็ม 30, จุดตัด < 17)';
+        } else {
+          cutoff = 22;
+          cutoffText = `MMSE-Thai 2002 (สูงกว่าประถม, เต็ม 30) = ${raw}/30 | จุดตัดผิดปกติ < 22`;
+          bonusNote = 'ระดับสูงกว่าประถมศึกษา (คะแนนเต็ม 30, จุดตัด < 22)';
+        }
+      } else {
+        cutoff = 24;
+        cutoffText = `TMSE = ${raw}/30 | จุดตัดผิดปกติ < 24`;
+        bonusNote = 'TMSE มาตรฐานไทย (คะแนนเต็ม 30, จุดตัด < 24)';
+      }
+
+      const pct = Math.round((adjusted / maxVal) * 100);
+      rtLiveScoreBig.textContent = `${adjusted} / ${maxVal}`;
+      rtLiveToolLabel.textContent = REALTIME_TESTS[tool].name;
+      rtLiveEduBonus.textContent = bonusNote;
+      rtLivePct.textContent = `${pct}%`;
+      rtLiveBar.style.width = `${pct}%`;
+
+      const isAbnormal = adjusted < cutoff;
+      let cls = '', title = '', detail = '', action = '';
+
+      if (!isAbnormal && adl === 'preserved') {
+        cls = 'bg-emerald-50 border-emerald-400 text-emerald-950';
+        title = '✅ ผลคัดกรองอยู่ในเกณฑ์ปกติ (Normal Cognition)';
+        detail = 'คะแนนสูงกว่าเกณฑ์จุดตัดและกิจวัตรประจำวันปกติ';
+        action = 'แนะนำการส่งเสริมสุขภาพสมอง (FINGER lifestyle, ออกกำลังกาย ≥150 นาที/สัปดาห์, คุมปัจจัยเสี่ยงหลอดเลือด) และตรวจติดตามซ้ำหากมีอาการหลงลืมเพิ่มขึ้น';
+      } else if (isAbnormal && adl === 'preserved') {
+        cls = 'bg-amber-50 border-amber-400 text-amber-950';
+        title = '⚠️ สงสัยภาวะ MCI (Mild Cognitive Impairment)';
+        detail = 'คะแนนต่ำกว่าเกณฑ์จุดตัด แต่ความสามารถในการทำกิจวัตรประจำวัน (ADL/IADL) ยังปกติ';
+        action = 'ส่งตรวจ Reversible Labs (CBC, TSH, B12, Cr, LFT, E-lyte) ± MRI Brain • เน้น Non-pharmacologic (Class I) • ไม่แนะนำให้ ChEIs เป็นประจำ (Class III) เว้นแต่ยืนยัน Amyloid+ เพื่อพิจารณา Anti-Amyloid mAb';
+      } else if (isAbnormal && adl === 'impaired') {
+        cls = 'bg-rose-50 border-rose-400 text-rose-950';
+        title = '🚨 สงสัยภาวะสมองเสื่อม (Suspected Dementia / Major NCD)';
+        detail = 'คะแนนต่ำกว่าเกณฑ์จุดตัด ร่วมกับมีความบกพร่องของกิจวัตรประจำวัน (Impaired ADL/IADL)';
+        action = 'แยกภาวะ Delirium และ Depression ออกก่อน → ส่ง Lab workup + MRI Dementia Protocol เพื่อจำแนก Subtype (AD, VaD, DLB, FTD, NPH) และเริ่มการรักษาตาม Subtype';
+      } else {
+        cls = 'bg-blue-50 border-blue-400 text-blue-950';
+        title = 'ℹ️ คะแนนคัดกรองผ่านเกณฑ์ แต่ ADL บกพร่อง (Ceiling Effect / Non-memory Deficit)';
+        detail = 'อาจพบในผู้มีการศึกษาสูงที่เริ่มเป็นระยะแรก (MMSE/TMSE อาจหลุดได้) หรือมีความบกพร่องด้าน Executive/Behavior (เช่น bvFTD) หรือสาเหตุทางกาย/ซึมเศร้า';
+        action = 'แนะนำตรวจเพิ่มเติมด้วย Thai-MoCA (หากยังไม่ได้ทำ) หรือส่งประเมิน Neuropsychological testing และตรวจหาสาเหตุทางกาย/อารมณ์';
+      }
+
+      let cueNote = '';
+      if (tool === 'moca' && mocaCueState === 'failed') {
+        cueNote = `<div class="mt-2 p-2 rounded-lg bg-rose-100/80 text-rose-900 text-xs font-bold">🧠 Cueing Pearl: ใบ้แล้วก็จำไม่ได้ (Encoding Deficit) → สนับสนุนพยาธิสภาพ Hippocampus / Alzheimer's Disease</div>`;
+      } else if (tool === 'moca' && mocaCueState === 'helped') {
+        cueNote = `<div class="mt-2 p-2 rounded-lg bg-amber-100/80 text-amber-900 text-xs font-bold">🧠 Cueing Pearl: ใบ้แล้วนึกออก (Retrieval Deficit) → สนับสนุน Frontal-Subcortical (VaD, DLB/PDD, Depression)</div>`;
+      }
+
+      screenResult.className = `rounded-xl p-4 border-2 transition-all ${cls}`;
+      screenResult.innerHTML = `
+        <div class="text-xs font-bold opacity-80 mb-1">${cutoffText}</div>
+        <div class="text-base font-extrabold mb-1">${title}</div>
+        <p class="text-xs sm:text-sm mb-2">${detail}</p>
+        <div class="text-xs sm:text-sm font-semibold bg-white/75 rounded-lg p-2.5 border border-black/5">
+          <b>แนวทางถัดไป:</b> ${action}
+        </div>
+        ${cueNote}
+      `;
+    }
+
+    screenTool.addEventListener('change', () => updateScreening(true));
+    screenEdu.addEventListener('change', () => updateScreening(true));
+    screenAdl.addEventListener('change', () => updateScreening(false));
+    screenScore.addEventListener('input', () => updateScreening(false));
+
+    document.getElementById('rt-reset-btn').addEventListener('click', () => {
+      Object.keys(rtScores).forEach(k => delete rtScores[k]);
+      adlImpaired.clear();
+      mocaCueState = 'none';
+      screenAdl.value = 'preserved';
+      adlCountEl.textContent = 'ปกติ (0 ข้อบกพร่อง)';
+      adlCountEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      renderAdlChecklist();
+      updateScreening(true);
+      showToast('ล้างคะแนนแบบประเมินเรียบร้อยแล้ว');
+    });
+
+    document.getElementById('rt-copy-btn').addEventListener('click', () => {
+      const tool = screenTool.value;
+      const eduText = screenEdu.options[screenEdu.selectedIndex].text;
+      const adlText = screenAdl.options[screenAdl.selectedIndex].text;
+      const summary = `[DementiaPharm Pro — Cognitive Screening Summary]\n• Tool: ${REALTIME_TESTS[tool].name}\n• Education: ${eduText}\n• Score: ${rtLiveScoreBig.textContent} (${rtLiveEduBonus.textContent})\n• ADL/IADL: ${adlText}${adlImpaired.size ? ` (บกพร่อง ${adlImpaired.size} ข้อ)` : ''}\n• Impression: ${screenResult.querySelector('.text-base')?.textContent || ''}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          showToast('คัดลอกสรุปลงคลิปบอร์ดสำหรับวางใน OPD Note แล้ว!');
+        }).catch(() => fallbackCopy(summary));
+      } else {
+        fallbackCopy(summary);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('คัดลอกสรุปลงคลิปบอร์ดแล้ว!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    renderAdlChecklist();
+    updateScreening(true);
+
+    // ==================== TAB 2: MRI VISUAL RATING INTERPRETER ====================
+    const mriInputs = ['mri-age', 'mri-mta', 'mri-fazekas', 'mri-gca', 'mri-koedam', 'mri-evans'].map(id => document.getElementById(id));
+    const mriResult = document.getElementById('mri-result');
+
+    function updateMRI() {
+      const age = document.getElementById('mri-age').value;
+      const mta = parseInt(document.getElementById('mri-mta').value, 10);
+      const faz = parseInt(document.getElementById('mri-fazekas').value, 10);
+      const gca = parseInt(document.getElementById('mri-gca').value, 10);
+      const koedam = parseInt(document.getElementById('mri-koedam').value, 10);
+      const evans = document.getElementById('mri-evans').value;
+
+      const mtaAbnormal = (age === 'under75' && mta >= 2) || (age === '75plus' && mta >= 3);
+      const findings = [];
+      const impressions = [];
+
+      if (mtaAbnormal) {
+        findings.push(`<span class="text-rose-700 font-bold">• MTA Score ${mta} (ผิดปกติตามวัย):</span> บ่งชี้ Medial Temporal / Hippocampal atrophy สนับสนุน <b>Alzheimer's Disease</b>`);
+        impressions.push("AD-pattern Atrophy");
+      } else {
+        findings.push(`<span class="text-emerald-700 font-bold">• MTA Score ${mta} (อยู่ในเกณฑ์ปกติตามวัย):</span> ลดโอกาส Typical AD (หากมีอาการสมองเสื่อมเด่น ให้คิดถึง DLB, FTD หรือ Early-onset PCA)`);
+      }
+
+      if (faz >= 2) {
+        findings.push(`<span class="text-amber-800 font-bold">• Fazekas Grade ${faz} (Significant Small Vessel Disease):</span> รอยโรคหลอดเลือดฝอยระดับปานกลาง–รุนแรง สนับสนุน <b>Vascular contribution / Mixed Dementia</b>`);
+        impressions.push("Significant Cerebral Small Vessel Disease (VaD/Mixed)");
+      } else {
+        findings.push(`<span class="text-slate-700">• Fazekas Grade ${faz}:</span> รอยโรคหลอดเลือดขาวน้อย/ปกติตามวัย`);
+      }
+
+      if (koedam >= 2) {
+        findings.push(`<span class="text-purple-800 font-bold">• Koedam Score ${koedam} (Posterior/Parietal Atrophy):</span> พบได้บ่อยใน <b>Early-onset AD</b> หรือ <b>Posterior Cortical Atrophy (PCA)</b>`);
+        impressions.push("Posterior Cortical Atrophy");
+      }
+
+      if (gca >= 2) {
+        findings.push(`<span class="text-indigo-800 font-bold">• GCA Grade ${gca}:</span> สมองฝ่อทั่วๆ ไประดับปานกลาง–รุนแรง (ต้องดูความไม่สมมาตรของ Frontal/Temporal เพื่อแยก FTLD)`);
+      }
+
+      if (evans === 'high') {
+        findings.push(`<span class="text-emerald-800 font-bold">• Evans Index ≥ 0.30 (Ventriculomegaly):</span> <b>ตรวจหา DESH sign &amp; Callosal angle &lt;90°</b> เพื่อแยก <b>Normal Pressure Hydrocephalus (NPH — รักษาหายได้!)</b> ออกจาก Hydrocephalus ex vacuo`);
+        impressions.push("Rule out NPH");
+      }
+
+      const summary = impressions.length ? impressions.join(' + ') : 'ไม่พบรูปแบบสมองฝ่อหรือรอยโรคหลอดเลือดที่ชัดเจน (พิจารณา Clinical correlation / Reversible causes / DLB)';
+      mriResult.innerHTML = `
+        <div class="font-extrabold text-purple-950 text-sm mb-1">สรุปแนวโน้มทางรังสีวิทยา: <span class="text-purple-700">${summary}</span></div>
+        <div class="space-y-1">${findings.join('<br>')}</div>
+      `;
+    }
+    mriInputs.forEach(el => el.addEventListener('change', updateMRI));
+    updateMRI();
+
+    // ==================== TAB 3: COR / LOE TABLE ====================
+    const corBody = document.getElementById('cor-table-body');
+    const corFilterBtns = document.querySelectorAll('.cor-filter-btn');
+
+    function renderCorTable(filter) {
+      const rows = COR_DATA.filter(r => filter === 'all' || r.cor === filter);
+      corBody.innerHTML = rows.map(r => {
+        let badgeCls = 'badge-class1';
+        if (r.corLabel.includes('IIa')) badgeCls = 'badge-class2a';
+        else if (r.corLabel.includes('IIb')) badgeCls = 'badge-class2b';
+        else if (r.cor === 'III') badgeCls = 'badge-class3';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-slate-900">${r.drug}</td>
+            <td class="p-2.5 text-slate-700">${r.ind}</td>
+            <td class="p-2.5 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold ${badgeCls}">${r.corLabel}</span></td>
+            <td class="p-2.5 text-center font-bold text-slate-700">${r.loe}</td>
+            <td class="p-2.5 text-slate-700">${r.note}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    corFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        corFilterBtns.forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900'));
+        btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900');
+        renderCorTable(btn.dataset.cor);
+      });
+    });
+    renderCorTable('all');
+
+    // ==================== TAB 4: SUBTYPE SELECTOR ====================
+    const subtypeBtns = document.querySelectorAll('.subtype-btn');
+    const subtypeDetail = document.getElementById('subtype-detail');
+
+    function renderSubtype(key) {
+      const s = SUBTYPES[key];
+      subtypeDetail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+          <h4 class="text-base sm:text-lg font-extrabold text-indigo-950">${s.title}</h4>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">${s.badge}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="font-extrabold text-emerald-900 mb-1.5">✅ First-Line Therapy</div>
+            <ul class="list-disc pl-4 space-y-1 text-emerald-950">${s.firstLine.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="font-extrabold text-blue-900 mb-1.5">🔹 Second-Line / Adjuncts</div>
+            <ul class="list-disc pl-4 space-y-1 text-blue-950">${s.secondLine.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="font-extrabold text-rose-900 mb-1.5">🚫 ห้ามใช้ / ควรหลีกเลี่ยง</div>
+            <ul class="list-disc pl-4 space-y-1 text-rose-950">${s.avoid.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+          <b>💡 Specialist Pearl:</b> ${s.pearl}
+        </div>
+      `;
+    }
+
+    subtypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        subtypeBtns.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+          b.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+        btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        renderSubtype(btn.dataset.subtype);
+      });
+    });
+    renderSubtype('ad');
+
+    // ==================== TAB 5: EMERGENCIES ====================
+    const emGrid = document.getElementById('emergency-grid');
+    const emFilterBtns = document.querySelectorAll('.em-filter-btn');
+
+    function renderEmergencies(cat) {
+      const list = EMERGENCIES.filter(e => cat === 'all' || e.cat === cat);
+      const colorMap = {
+        rose: 'border-t-rose-600 bg-rose-50/40',
+        purple: 'border-t-purple-600 bg-purple-50/40',
+        amber: 'border-t-amber-500 bg-amber-50/40',
+        orange: 'border-t-orange-500 bg-orange-50/40',
+        blue: 'border-t-blue-600 bg-blue-50/40'
+      };
+      const badgeMap = {
+        CRITICAL: 'bg-rose-600 text-white',
+        URGENT: 'bg-amber-600 text-white',
+        HIGH: 'bg-blue-600 text-white'
+      };
+      emGrid.innerHTML = list.map(e => `
+        <div class="glass-card rounded-2xl p-4 border-t-4 ${colorMap[e.color]} flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="${e.icon}" class="w-4 h-4 text-${e.color}-600 shrink-0"></i>
+                ${e.title}
+              </h3>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${badgeMap[e.severity]}">${e.severity}</span>
+            </div>
+            <div class="text-xs bg-white/80 rounded-lg p-2 border border-slate-200/80 mb-2.5">
+              <b class="text-slate-800">อาการนำ / Red Flags:</b> <span class="text-slate-700">${e.triggers}</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-800 space-y-1.5 list-disc pl-4">
+              ${e.steps.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+    emFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        emFilterBtns.forEach(b => {
+          b.classList.remove('bg-rose-700', 'text-white');
+          b.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        btn.classList.add('bg-rose-700', 'text-white');
+        renderEmergencies(btn.dataset.em);
+      });
+    });
+    renderEmergencies('all');
+
+    // ==================== TAB 6: OPD CASE SIMULATOR ====================
+    const opdTabs = document.querySelectorAll('.opd-case-btn');
+    const opdContainer = document.getElementById('opd-case-container');
+    const opdScoreBadge = document.getElementById('opd-score-badge');
+
+    function renderOpdCase(idx) {
+      const c = OPD_CASES[idx];
+      opdContainer.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-cyan-950 text-sm sm:text-base mb-1.5">${c.title}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.vignette}</p>
+        </div>
+        <div class="font-bold text-slate-900 text-xs sm:text-sm">${c.question}</div>
+        <div class="space-y-2" id="opd-options-list">
+          ${c.options.map(opt => `
+            <button type="button" data-opt="${opt.id}" class="opd-opt-btn w-full text-left p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-cyan-400 hover:bg-cyan-50/40 text-xs sm:text-sm font-semibold transition-all min-h-[44px]">
+              <span class="inline-block uppercase font-extrabold mr-1.5 text-cyan-700">${opt.id})</span> ${opt.text}
+            </button>
+          `).join('')}
+        </div>
+        <div id="opd-feedback" class="hidden rounded-xl p-4 border-2 text-xs sm:text-sm"></div>
+      `;
+
+      document.querySelectorAll('.opd-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = c.options.find(o => o.id === btn.dataset.opt);
+          const fb = document.getElementById('opd-feedback');
+          document.querySelectorAll('.opd-opt-btn').forEach(b => {
+            const o = c.options.find(x => x.id === b.dataset.opt);
+            b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            if (o.correct) b.classList.add('border-emerald-500', 'bg-emerald-50');
+            else if (b === btn) b.classList.add('border-rose-500', 'bg-rose-50');
+          });
+          fb.classList.remove('hidden');
+          if (chosen.correct) {
+            solvedCases.add(idx);
+            fb.className = 'rounded-xl p-4 border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-xs sm:text-sm';
+            fb.innerHTML = `<div class="font-extrabold mb-1">✅ คำตอบถูกต้อง!</div><div>${c.rationale}</div>`;
+          } else {
+            fb.className = 'rounded-xl p-4 border-2 border-rose-400 bg-rose-50 text-rose-950 text-xs sm:text-sm';
+            fb.innerHTML = `<div class="font-extrabold mb-1">❌ ยังไม่เหมาะสม — ดูเหตุผลทางเภสัชวิทยา:</div><div>${c.rationale}</div>`;
+          }
+          opdScoreBadge.textContent = `ตอบถูกแล้ว: ${solvedCases.size} / ${OPD_CASES.length} เคส`;
+        });
+      });
+    }
+
+    opdTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        opdTabs.forEach(b => {
+          b.classList.remove('bg-cyan-600', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-cyan-600', 'text-white');
+        renderOpdCase(parseInt(btn.dataset.case, 10));
+      });
+    });
+    renderOpdCase(0);
+
+    // ==================== TAB 7: AKI / CKD & LIVER CALCULATOR ====================
+    const crclRange = document.getElementById('organ-crcl-range');
+    const crclInput = document.getElementById('organ-crcl');
+    const ckdStageEl = document.getElementById('organ-ckd-stage');
+    const akiSelect = document.getElementById('organ-aki');
+    const liverSelect = document.getElementById('organ-liver');
+    const organGrid = document.getElementById('organ-results-grid');
+
+    function updateOrganDosing() {
+      let crcl = parseInt(crclInput.value, 10);
+      if (isNaN(crcl) || crcl < 1) crcl = 1;
+      if (crcl > 150) crcl = 150;
+      const aki = akiSelect.value === 'yes';
+      const liver = liverSelect.value;
+
+      let stage = 'Normal (Stage 1)';
+      if (crcl < 15) stage = 'CKD Stage 5 (ESRD / Severe)';
+      else if (crcl < 30) stage = 'CKD Stage 4 (Severe)';
+      else if (crcl < 45) stage = 'CKD Stage 3b (Moderate-Severe)';
+      else if (crcl < 60) stage = 'CKD Stage 3a (Mild-Moderate)';
+      else if (crcl < 90) stage = 'CKD Stage 2 (Mild)';
+      ckdStageEl.textContent = `${stage} (CrCl ${crcl} mL/min)${aki ? ' + ภาวะ AKI' : ''}`;
+
+      const cards = [
+        {
+          name: 'Donepezil',
+          status: (liver === 'C') ? 'caution' : 'safe',
+          badge: (liver === 'C') ? 'ระวัง / ปรับช้าๆ' : 'ไม่ต้องปรับขนาดยา',
+          renal: 'ไม่ต้องปรับขนาดยาตามไต (ปลอดภัยใน CKD & AKI)',
+          hepatic: liver === 'C' ? 'Child-Pugh C: ใช้ด้วยความระมัดระวัง ปรับขนาดยาช้าๆ และเฝ้าระวังผลข้างเคียง' : 'Child-Pugh A/B: ไม่ต้องปรับขนาดยา'
+        },
+        {
+          name: 'Rivastigmine (Oral)',
+          status: (liver === 'C') ? 'avoid' : (liver === 'B' || liver === 'A' || crcl < 30 || aki) ? 'caution' : 'safe',
+          badge: (liver === 'C') ? 'ห้ามใช้ / หลีกเลี่ยง' : (liver !== 'normal' || crcl < 30 || aki) ? 'ปรับช้าๆ (Titrate slowly)' : 'ปกติ',
+          renal: crcl < 30 || aki ? 'ไม่ต้องปรับสูตรตายตัว แต่แนะนำเริ่ม 1.5 mg OD และปรับช้าๆ ตามความทนยา' : 'ไม่ต้องปรับขนาดยา',
+          hepatic: liver === 'C' ? 'Child-Pugh C: ห้ามใช้ (Contraindicated)' : liver !== 'normal' ? 'Child-Pugh A/B: เริ่ม 1.5 mg OD และปรับช้าๆ' : 'ปกติ'
+        },
+        {
+          name: 'Rivastigmine Patch',
+          status: (liver === 'C') ? 'avoid' : (liver === 'B' || liver === 'A') ? 'caution' : 'safe',
+          badge: (liver === 'C') ? 'หลีกเลี่ยง (ไม่มีข้อมูล)' : (liver !== 'normal') ? 'คงที่ 4.6 mg หากมี AEs' : 'ปลอดภัยมาก',
+          renal: 'ไม่ต้องปรับขนาดยาใน CKD/AKI (ทางเลือกเด่นในผู้ป่วยโรคไต)',
+          hepatic: liver === 'C' ? 'Child-Pugh C: ไม่มีการศึกษา หลีกเลี่ยงการใช้' : liver !== 'normal' ? 'Child-Pugh A/B: พิจารณาคงขนาด 4.6 mg/24h หากทนยาได้น้อย' : 'ปกติ (ระวังในน้ำหนัก <50 kg)'
+        },
+        {
+          name: 'Galantamine ER',
+          status: (crcl < 9 || liver === 'C') ? 'avoid' : (crcl < 60 || aki || liver === 'B') ? 'caution' : 'safe',
+          badge: (crcl < 9 || liver === 'C') ? 'ห้ามใช้เด็ดขาด!' : (crcl < 60 || aki || liver === 'B') ? 'จำกัด Max 16 mg/วัน' : 'ปกติ (Max 24 mg/d)',
+          renal: crcl < 9 ? 'CrCl <9 mL/min: ห้ามใช้ (Contraindicated)!' : (aki ? 'AKI: ระวังการสะสมยา พิจารณาพักยาหรือจำกัด ≤16 mg/วัน' : crcl < 60 ? 'CrCl 10–59 mL/min: จำกัดสูงสุด 16 mg/วัน' : 'ปกติ (Max 24 mg/วัน)'),
+          hepatic: liver === 'C' ? 'Child-Pugh C: ห้ามใช้เด็ดขาด!' : liver === 'B' ? 'Child-Pugh B: จำกัดสูงสุด 16 mg/วัน' : 'Child-Pugh A / ปกติ: ไม่ต้องปรับ'
+        },
+        {
+          name: 'Memantine (IR / XR)',
+          status: (aki && crcl < 30) ? 'avoid' : (crcl < 30 || aki || liver === 'C') ? 'caution' : 'safe',
+          badge: (aki && crcl < 30) ? 'พักยา / ลดครึ่งหนึ่ง' : (crcl < 30) ? 'ลด Max: IR 5mg BID / XR 14mg' : (aki || liver === 'C') ? 'ระวัง / ปรับลด' : 'ปกติ (IR 20 / XR 28)',
+          renal: crcl < 30 ? 'Severe CKD (CrCl 5–29): ลดขนาดสูงสุดเหลือ IR 5 mg BID (10 mg/d) หรือ XR 14 mg OD!' : (aki ? 'AKI: ระวังการคั่งของยา ติดตาม CrCl ใกล้ชิดและลดขนาดเมื่อ CrCl <30' : 'CrCl ≥30: ไม่ต้องปรับขนาดยา (ระวังภาวะปัสสาวะเป็นด่าง)'),
+          hepatic: liver === 'C' ? 'Child-Pugh C: IR ใช้ด้วยความระมัดระวัง / XR หลีกเลี่ยง (ไม่มีข้อมูล)' : 'Child-Pugh A/B: ไม่ต้องปรับขนาดยา'
+        },
+        {
+          name: 'Quetiapine / Risperidone (BPSD)',
+          status: (liver === 'C' || (crcl < 30 && aki)) ? 'caution' : (liver === 'B' || crcl < 30) ? 'caution' : 'safe',
+          badge: (liver === 'C' || liver === 'B' || crcl < 30) ? 'ลดขนาดเริ่มต้น 50%' : 'เริ่มขนาดต่ำผู้สูงอายุ',
+          renal: crcl < 30 ? 'Risperidone: ลดขนาดเริ่มต้น/สูงสุดลง 50% (Active metabolite ขับทางไต); Quetiapine ไม่ต้องปรับตามไต' : 'เริ่มขนาดต่ำตามเกณฑ์ผู้สูงอายุ',
+          hepatic: liver !== 'normal' ? 'Quetiapine & Risperidone ผ่านตับเป็นหลัก: ลดขนาดเริ่มต้น 50% และปรับช้ามากใน Child-Pugh B/C' : 'ปกติ'
+        }
+      ];
+
+      const styles = {
+        safe: { wrap: 'bg-emerald-50/70 border-emerald-300', badge: 'bg-emerald-600 text-white' },
+        caution: { wrap: 'bg-amber-50/80 border-amber-300', badge: 'bg-amber-600 text-white' },
+        avoid: { wrap: 'bg-rose-50/90 border-rose-400', badge: 'bg-rose-600 text-white' }
+      };
+
+      organGrid.innerHTML = cards.map(c => `
+        <div class="rounded-xl p-3.5 border-2 ${styles[c.status].wrap}">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-extrabold text-sm text-slate-900">${c.name}</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${styles[c.status].badge}">${c.badge}</span>
+          </div>
+          <div class="text-xs text-slate-800 space-y-1">
+            <div><b>ไต:</b> ${c.renal}</div>
+            <div><b>ตับ:</b> ${c.hepatic}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    crclRange.addEventListener('input', () => { crclInput.value = crclRange.value; updateOrganDosing(); });
+    crclInput.addEventListener('input', () => {
+      const v = Math.min(100, Math.max(5, parseInt(crclInput.value, 10) || 5));
+      crclRange.value = v;
+      updateOrganDosing();
+    });
+    akiSelect.addEventListener('change', updateOrganDosing);
+    liverSelect.addEventListener('change', updateOrganDosing);
+    updateOrganDosing();
+
+    // ==================== TAB 8: DDI CHECKER ====================
+    const ddiA = document.getElementById('ddi-drug-a');
+    const ddiB = document.getElementById('ddi-drug-b');
+    const ddiResult = document.getElementById('ddi-result');
+
+    function evaluateDDI(a, b) {
+      const isChEI = ['donepezil', 'rivastigmine', 'galantamine'].includes(a);
+
+      if (a === 'mab' && b === 'anticoag') {
+        return { sev: 'MAJOR', title: '🚨 CONTRAINDICATED / MAJOR — เสี่ยงเลือดออกในสมองรุนแรง (Fatal ICH / ARIA-H)', mech: 'Anti-amyloid mAbs ทำให้ผนังหลอดเลือดเปราะบาง (CAA/ARIA-H) เมื่อร่วมกับ Anticoagulants หรือ IV Thrombolytics เพิ่มความเสี่ยง Macrohemorrhage สูงมาก', mgmt: 'ห้ามเริ่ม Lecanemab/Donanemab ในผู้ป่วยที่ต้องใช้ Warfarin/DOACs และห้ามให้ IV tPA/TNK จนกว่าจะทำ MRI แยก ARIA ออกแล้ว' };
+      }
+      if (isChEI && b === 'bb_ccb') {
+        return { sev: 'MAJOR', title: '🚨 MAJOR — เสี่ยงหัวใจเต้นช้ารุนแรง (Bradycardia), AV Block & Syncope', mech: 'Pharmacodynamic synergism: ChEIs กระตุ้น Vagal tone เสริมฤทธิ์ลด HR/AV conduction กับ Beta-blockers, Verapamil, Diltiazem, Digoxin', mgmt: 'ตรวจ Baseline ECG & HR ก่อนเริ่มยาและหลังปรับขนาดยา; ระวังหาก HR <55–60 bpm หรือ PR >200 ms พิจารณาเปลี่ยนยาลดความดันเป็นกลุ่มอื่นถ้าเป็นไปได้' };
+      }
+      if (isChEI && b === 'anticholinergic') {
+        return { sev: 'MAJOR', title: '🚨 MAJOR — หักล้างฤทธิ์กันโดยตรง (Direct Antagonism) & กระตุ้น Delirium', mech: 'ยา Anticholinergics (ACB 3) ปิดกั้น Muscarinic receptors ต้านฤทธิ์ ChEIs โดยตรง ทำให้ความจำเสื่อมเร็วและเกิดสับสน', mgmt: 'หยุด/เปลี่ยนยา Anticholinergic ทันที (เช่น เปลี่ยน CPM → 2nd-gen antihistamine; Oxybutynin → Mirabegron; Amitriptyline → SSRI)' };
+      }
+      if ((a === 'donepezil' || a === 'galantamine') && b === 'cyp_inh') {
+        return { sev: 'MODERATE', title: '⚠️ MODERATE — เพิ่มระดับยาในเลือด & เสี่ยงผลข้างเคียง Cholinergic/Cardiac', mech: 'Donepezil และ Galantamine ถูกเผาผลาญผ่าน CYP2D6 และ CYP3A4; ยายับยั้งเอนไซม์ (Paroxetine, Fluoxetine, Ketoconazole, Clarithromycin) ทำให้ระดับยาสูงขึ้น 30–50%', mgmt: 'เฝ้าระวังคลื่นไส้ อาเจียน ฝันร้าย หัวใจเต้นช้า หรือพิจารณาเปลี่ยนเป็น Sertraline (ยับยั้ง CYP น้อย) หรือเปลี่ยนไปใช้ Rivastigmine (ไม่ผ่าน CYP)' };
+      }
+      if (a === 'rivastigmine' && (b === 'cyp_inh' || b === 'cyp_ind')) {
+        return { sev: 'SAFE', title: '✅ LOW / SAFE — ไม่มีปฏิกิริยาผ่านระบบ CYP450', mech: 'Rivastigmine ถูกทำลายด้วย Esterase hydrolysis ไม่ผ่านระบบตับ CYP2D6/3A4', mgmt: 'เป็นข้อได้เปรียบเด่นของ Rivastigmine ในผู้ป่วย Polypharmacy ที่ต้องใช้ยา CYP inhibitors/inducers' };
+      }
+      if ((a === 'donepezil' || a === 'galantamine' || a === 'antipsychotic') && b === 'cyp_ind') {
+        return { sev: 'MODERATE', title: '⚠️ MODERATE — ลดระดับยาและประสิทธิภาพการรักษา', mech: 'Carbamazepine, Phenytoin, Rifampin กระตุ้น CYP3A4 ทำให้ระดับ Donepezil, Galantamine หรือ Quetiapine ลดลงอย่างมาก', mgmt: 'ติดตามการตอบสนองทางคลินิก หรือเปลี่ยนไปใช้ยากันชักที่ไม่กระตุ้น CYP (เช่น Levetiracetam, Lamotrigine) หรือใช้ Rivastigmine' };
+      }
+      if (isChEI && b === 'nsaid') {
+        return { sev: 'MODERATE', title: '⚠️ MODERATE — เพิ่มความเสี่ยงแผลในกระเพาะอาหารและเลือดออก (GI Bleed)', mech: 'ChEIs เพิ่มการหลั่งกรดในกระเพาะอาหาร เสริมฤทธิ์ระคายเคืองเยื่อบุกระเพาะของ NSAIDs', mgmt: 'หลีกเลี่ยง NSAIDs ระยะยาวในผู้สูงอายุ; หากจำเป็นต้องใช้ ให้เพิ่ม PPI prophylaxis และเฝ้าระวังอาการถ่ายดำ/ปวดท้อง' };
+      }
+      if (a === 'memantine' && b === 'alkali') {
+        return { sev: 'MAJOR', title: '🚨 MAJOR — การขับ Memantine ลดลงถึง ~80% เสี่ยงพิษต่อระบบประสาท!', mech: 'ภาวะปัสสาวะเป็นด่าง (Urine pH ≥8 จาก Sodium bicarbonate หรือ Acetazolamide) ลดการขับ Memantine ทางท่อไตอย่างรุนแรง', mgmt: 'หลีกเลี่ยงการใช้ร่วมกัน; หากจำเป็นต้องติดตามอาการสับสน ง่วงซึม ประสาทหลอน และลดขนาด Memantine' };
+      }
+      if (a === 'memantine' && b === 'nmda') {
+        return { sev: 'MAJOR', title: '🚨 MAJOR — เสริมฤทธิ์ต้าน NMDA เสี่ยง CNS Toxicity / Psychosis', mech: 'Amantadine, Ketamine, Dextromethorphan ออกฤทธิ์ต้าน NMDA receptor เช่นเดียวกับ Memantine (และแย่งระบบขับทางไต)', mgmt: 'หลีกเลี่ยงการใช้ร่วมกัน (Avoid concomitant use) เพราะเพิ่มความเสี่ยงประสาทหลอน สับสน เวียนศีรษะรุนแรง' };
+      }
+      if ((a === 'donepezil' || a === 'galantamine' || a === 'antipsychotic') && b === 'qt') {
+        return { sev: 'MAJOR', title: '🚨 MAJOR — เสี่ยง QTc Prolongation & Torsades de Pointes', mech: 'Donepezil, Galantamine และ Antipsychotics (Quetiapine/Risperidone/Haloperidol) เสริมฤทธิ์ยืด QTc ร่วมกับ Amiodarone, Levofloxacin, Citalopram >20mg', mgmt: 'ตรวจ Baseline & Follow-up ECG (หลีกเลี่ยงหาก QTc >470–500 ms), แก้ไข Hypokalemia/Hypomagnesemia และเปลี่ยนไปใช้ยาที่ไม่ยืด QTc' };
+      }
+      if (a === 'antipsychotic' && b === 'anticholinergic') {
+        return { sev: 'MODERATE', title: '⚠️ MODERATE — เสริมฤทธิ์ Anticholinergic (ท้องผูก ปัสสาวะคั่ง Delirium)', mech: 'Quetiapine มีฤทธิ์ Anticholinergic อยู่แล้ว เมื่อร่วมกับยากลุ่ม ACB 3 ยิ่งเพิ่มความเสี่ยง Delirium และหกล้ม', mgmt: 'หลีกเลี่ยงยา ACB 3 ทุกชนิดในผู้ป่วยสมองเสื่อม' };
+      }
+      return { sev: 'SAFE', title: '✅ NO MAJOR DIRECT DDI — ไม่พบปฏิกิริยาสำคัญโดยตรง', mech: 'ไม่มีปฏิกิริยาทางเภสัชจลนศาสตร์หรือเภสัชพลศาสตร์ระดับรุนแรงระหว่างยาคู่นี้', mgmt: 'ยังคงติดตามอาการไม่พึงประสงค์ทั่วไป (เช่น ความดันตกขณะเปลี่ยนท่า, การหกล้ม, การทำงานของไต/ตับ) ตามมาตรฐาน OPD' };
+    }
+
+    function updateDDI() {
+      const res = evaluateDDI(ddiA.value, ddiB.value);
+      const clsMap = {
+        MAJOR: 'bg-rose-50 border-rose-400 text-rose-950',
+        MODERATE: 'bg-amber-50 border-amber-400 text-amber-950',
+        SAFE: 'bg-emerald-50 border-emerald-400 text-emerald-950'
+      };
+      ddiResult.className = `mt-4 rounded-xl p-4 border-2 transition-all ${clsMap[res.sev]}`;
+      ddiResult.innerHTML = `
+        <div class="text-sm sm:text-base font-extrabold mb-1.5">${res.title}</div>
+        <div class="text-xs sm:text-sm space-y-1.5">
+          <div><b>กลไก (Mechanism):</b> ${res.mech}</div>
+          <div class="bg-white/75 rounded-lg p-2.5 border border-black/5"><b>แนวทางจัดการ (Management):</b> ${res.mgmt}</div>
+        </div>
+      `;
+    }
+    ddiA.addEventListener('change', updateDDI);
+    ddiB.addEventListener('change', updateDDI);
+    updateDDI();
+
+    // Initialize Lucide icons
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
